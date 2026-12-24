@@ -11,69 +11,70 @@
   body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
   .layout{display:flex;min-height:100vh}
   .sidebar{width:300px;flex:0 0 300px;background:var(--raised);border-right:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;overflow-y:auto}
-  .brand h1{font-size:16.5px;margin:0} .brand p{font-size:12.5px;color:var(--soft);margin:2px 0 0;font-family:var(--mono)}
-  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700;margin-bottom:6px}
-  .dropzone{border:1.5px dashed var(--line);border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;background:var(--paper);font-size:14px;color:var(--soft);line-height:1.5}
+  .brand h1{font-size:14.5px;margin:0} .brand p{font-size:11px;color:var(--soft);margin:2px 0 0;font-family:var(--mono)}
+  .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700;margin-bottom:6px}
+  .dropzone{border:1.5px dashed var(--line);border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;background:var(--paper);font-size:12px;color:var(--soft);line-height:1.5}
   .dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--accent-soft)} .dropzone strong{color:var(--ink)}
   input[type=file]{display:none}
-  .fileinfo{font-size:12.5px;color:var(--soft);margin-top:6px;line-height:1.5}
+  .fileinfo{font-size:11px;color:var(--soft);margin-top:6px;line-height:1.5}
   .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
-  .seg button{flex:1;border:none;background:transparent;padding:7px 4px;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer;border-right:1px solid var(--line);font-family:var(--sans)}
+  .seg button{flex:1;border:none;background:transparent;padding:7px 4px;font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer;border-right:1px solid var(--line);font-family:var(--sans)}
   .seg button:last-child{border-right:none} .seg button.active{background:var(--accent);color:#fff}
   .checks{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--paper)}
-  .checks label{display:flex;align-items:center;gap:6px;font-size:14.5px;padding:3px 5px;border-radius:5px;cursor:pointer} .checks label:hover{background:#fff}
+  .checks label{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 5px;border-radius:5px;cursor:pointer} .checks label:hover{background:#fff}
   .checks input{accent-color:var(--accent)}
   .sw{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
-  select{font-family:var(--sans);font-size:14px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%;margin-bottom:5px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+  select{font-family:var(--sans);font-size:12px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%;margin-bottom:5px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;font-family:var(--sans)}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
-  .note{font-size:12.5px;color:var(--soft);line-height:1.55}
+  .note{font-size:11px;color:var(--soft);line-height:1.55}
   .main{flex:1;padding:0 26px 22px;min-width:0}
   .mainhead{position:sticky;top:0;z-index:30;background:var(--paper);padding-top:18px}
   .panel-top{border-radius:14px 14px 0 0;border-bottom:none;padding-bottom:0;box-shadow:0 6px 8px -6px rgba(0,0,0,.18)}
   .panel-bottom{border-radius:0 0 14px 14px;border-top:none;padding-top:4px}
   .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-  .tabs button{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--raised);font-size:14.5px;font-weight:600;color:var(--soft);cursor:pointer}
+  .tabs button{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--raised);font-size:12.5px;font-weight:600;color:var(--soft);cursor:pointer}
   .tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
   .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-  .meta{font-family:var(--mono);font-size:13px;color:var(--soft)}
-  .viewctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;margin-bottom:10px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .meta{font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+  .viewctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;margin-bottom:10px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
   .viewctl select{width:auto;margin:0 0 0 4px} .viewctl label{display:flex;align-items:center;gap:4px}
   .panel{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
   .stick{background:#fff;border-bottom:1px solid var(--line);margin:0 -16px;padding:4px 16px 0}
-  .lg-wrap{display:flex;gap:12px 30px;align-items:flex-start;flex-wrap:wrap;margin:2px 0 8px}
+  .lg-wrap{display:flex;gap:10px 26px;align-items:flex-start;flex-wrap:wrap;margin:2px 0 8px} .lg-syms{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;flex:0 1 auto;max-width:58%}
   .lg-group{display:flex;flex-direction:column;gap:4px}
-  .lg-title{font-weight:700;color:var(--ink);font-size:13px}
-  .lg-sym{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:4px 18px;align-content:start}
-  .lg-sym .item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);max-width:300px;line-height:1.3}
-  .lg-sym .item svg,.lg-sym .item .sw{flex:none}
-  .lg-text{flex:1 1 420px;min-width:300px;max-height:112px;overflow-y:auto;padding-right:6px;border-left:2px solid var(--line);padding-left:12px} .lg-text .hint{margin:0 0 6px}
+  .lg-title{font-weight:700;color:var(--ink);font-size:11.5px}
+  .lg-col{display:flex;flex-direction:column;gap:3px} .lg-col .gap{height:7px}
+  .lg-col .item{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--soft);max-width:300px;line-height:1.3}
+  .lg-col .item svg,.lg-col .item .sw{flex:none}
+  .lg-text{flex:1 1 0;min-width:300px;border-left:2px solid var(--line);padding-left:12px} .lg-text .hint{margin:0 0 6px}
   .lg-text::-webkit-scrollbar{width:6px} .lg-text::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
   .legend .sep{width:1px;height:14px;background:var(--line);margin:0 4px}
   #chart{margin-top:4px}
   .tabsep{width:1px;background:var(--line);margin:4px 6px}
-  .radar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px} .radar-card svg{width:100%;max-width:720px;height:auto;display:block;margin:0 auto} .radar-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
-  .radar-title{font-weight:700;font-size:15px;text-align:center} .radar-legend{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
-  .radar-legend .item{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft)}
+  .radar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .radar-card > svg{width:100%;height:auto;display:block}
+  @media (max-width:1250px){ .radar-grid{grid-template-columns:repeat(2,minmax(0,1fr))} } .radar-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .radar-title{font-weight:700;font-size:13px;text-align:center} .radar-legend{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+  .radar-legend .item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft)}
   .viewctl input[type=range]{accent-color:var(--accent)}
   .stick:empty{display:none}
   #chart .dim{opacity:.12}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 6px} .legend .item{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--soft)}
-  .hint{font-size:13px;color:var(--soft);margin:4px 0 10px;line-height:1.5} .hint.err{color:var(--danger)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 6px} .legend .item{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--soft)}
+  .hint{font-size:11.5px;color:var(--soft);margin:4px 0 10px;line-height:1.5} .hint.err{color:var(--danger)}
   svg .tick{font-size:12px;fill:#4B5F5D} svg .axlab{font-size:14px;fill:#152A28} svg .rowlab{font-size:13px;font-weight:600} svg .mini{font-size:11px;font-weight:700} svg .cell{font-size:11.5px} svg .hdr{font-size:12px;font-weight:700}
   .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:420px;color:var(--soft);text-align:center}
-  .empty h3{margin:0;color:var(--ink);font-size:17px} .empty p{margin:0;font-size:14.5px;max-width:420px;line-height:1.6}
-  .status{position:fixed;top:14px;right:18px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;z-index:60;display:none}
-  .tip{position:fixed;pointer-events:none;background:rgba(21,42,40,.95);color:#fff;font-size:13px;padding:7px 10px;border-radius:6px;white-space:pre-line;z-index:70;display:none;max-width:380px;line-height:1.45}
-  .toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;padding:10px 15px;border-radius:8px;font-size:14.5px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:80}
+  .empty h3{margin:0;color:var(--ink);font-size:15px} .empty p{margin:0;font-size:12.5px;max-width:420px;line-height:1.6}
+  .status{position:fixed;top:14px;right:18px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;z-index:60;display:none}
+  .tip{position:fixed;pointer-events:none;background:rgba(21,42,40,.95);color:#fff;font-size:11.5px;padding:7px 10px;border-radius:6px;white-space:pre-line;z-index:70;display:none;max-width:380px;line-height:1.45}
+  .toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;padding:10px 15px;border-radius:8px;font-size:12.5px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:80}
   .toast.show{opacity:1;transform:none} .toast.err{background:var(--danger)}
-  table.data-table{border-collapse:collapse;font-size:13px;margin-top:10px}
+  table.data-table{border-collapse:collapse;font-size:11.5px;margin-top:10px}
   table.data-table th,table.data-table td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap}
   table.data-table th:first-child,table.data-table td:first-child,table.data-table td:nth-child(2),table.data-table td:nth-child(3){text-align:left;font-family:var(--sans)}
-  table.data-table thead th{font-family:var(--sans);font-size:12px;color:var(--soft);border-bottom:2px solid var(--ink);position:sticky;top:0;background:#fff}
+  table.data-table thead th{font-family:var(--sans);font-size:10.5px;color:var(--soft);border-bottom:2px solid var(--ink);position:sticky;top:0;background:#fff}
   th.sortable{cursor:pointer} th.sortable:hover{color:var(--accent)}
   .table-scroll{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
-  .search{font-family:var(--sans);font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;width:320px;margin-bottom:8px}
+  .search{font-family:var(--sans);font-size:12px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;width:320px;margin-bottom:8px}
   a{color:var(--accent)}
   @media (max-width:900px){ .layout{flex-direction:column} .sidebar{width:100%;flex:none;height:auto;position:relative} }
 </style>
@@ -102,10 +103,10 @@
   <main class="main">
     <div class="mainhead">
     <div class="tabs" id="tabs">
-      <button data-view="v1" class="active">Versi 1 · Rentang ringkas</button>
-      <button data-view="v2">Versi 2 · Pusat ↔ non-pusat</button>
-      <button data-view="v3">Versi 3 · Ridgeline</button>
-      <button data-view="v4">Versi 4 · Heatmap median</button>
+      <button data-view="v1" class="active">1 · Sebaran Data</button>
+      <button data-view="v2">2 · Pusat vs Nonpusat</button>
+      <button data-view="v3">3 · Sebaran Data: Ridgeline</button>
+      <button data-view="v4">4 · Heatmap Median</button>
       <span class="tabsep"></span>
       <button data-view="timeline">Timeline waktu-target</button>
       <button data-view="kurva">Kurva capaian</button>
@@ -476,14 +477,14 @@ function npDiff(item){
   const r = (med.pusat!=null && med["non-pusat"]!=null) ? {p:med.pusat, np:med["non-pusat"], d:med["non-pusat"]-med.pusat} : null;
   S.meanCache.set(key,r); return r;
 }
-function meanTip(it, txt){ return `${ENG.itemLabel(it)}\nRata-rata penduduk (weighted mean): ${txt}\nbobot = penduduk semua kelompok usia & jenis kelamin, hex pusat + non-pusat`; }
+function meanTip(it, txt){ return `${ENG.itemLabel(it)}\nRerata Penduduk (weighted mean): ${txt}\nbobot = penduduk semua kelompok usia & jenis kelamin, hex pusat + non-pusat`; }
 // garis vertikal rata-rata + label angka; px = posisi x, ly = baris label
 function meanMark(it, px, R, y0, y1, ly, txt){
   const right = px+40 < R;
   return `<line x1="${px}" x2="${px}" y1="${y0}" y2="${y1}" stroke="${MEANCOL}" stroke-width="1.6" stroke-dasharray="4 2.5" data-tip="${esc(meanTip(it,txt))}"/>`+
     `<text x="${right?px+3:px-3}" y="${ly}" text-anchor="${right?"start":"end"}" font-size="11" font-weight="700" fill="${MEANCOL}" stroke="#fff" stroke-width="2.4" paint-order="stroke" data-tip="${esc(meanTip(it,txt))}">${txt}</text>`;
 }
-function meanLegend(){ return `<div class="legend"><span class="item"><svg width="14" height="14"><line x1="7" x2="7" y1="0" y2="14" stroke="${MEANCOL}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg>Rata-rata penduduk (weighted mean)</span></div><div class="hint"><b>Rata-rata penduduk</b> = weighted mean menit, berbobot penduduk: setiap hex × kelompok usia × jenis kelamin dibobot jumlah penduduk kelompok itu di hex itu, semua kelompok digabung, hex pusat + non-pusat, mengikuti filter area (selalu berbobot penduduk, apa pun pilihan bobot). Pembanding: nilai tiap kelompok bisa jauh dari rata-rata ini.</div>`; }
+function meanLegend(){ return `<div class="legend"><span class="item"><svg width="14" height="14"><line x1="7" x2="7" y1="0" y2="14" stroke="${MEANCOL}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg>Rerata Penduduk</span></div><div class="hint"><b>Rerata Penduduk</b> = weighted mean menit, berbobot penduduk: setiap hex × kelompok usia × jenis kelamin dibobot jumlah penduduk kelompok itu di hex itu, semua kelompok digabung, hex pusat + non-pusat, mengikuti filter area (selalu berbobot penduduk, apa pun pilihan bobot). Pembanding: nilai tiap kelompok bisa jauh dari rata-rata ini.</div>`; }
 
 // ---------------- V1: rentang (tanpa baris kosong) ----------------
 function viewV1(){
@@ -514,14 +515,14 @@ function viewV1(){
       yy+=gapG;
     });
     const m=popMean(b.r.it);
-    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-3,b.y+b.h-2,b.y+17,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (weighted mean)","","","","","","",+m.t.toFixed(2)]); }
+    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-3,b.y+b.h-2,b.y+17,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rerata Penduduk","","","","","","",+m.t.toFixed(2)]); }
     body+=marks;
     body+=`<text x="${R+10}" y="${b.y+b.h/2+4}" class="tick">${fmt(medMin)}${medMax>medMin?"–"+fmt(medMax):""}</text>`;
   });
   body+=`</svg>`;
   const head=headAxis(W,X.raw,X.ticks,L,R,axisLabel(),`<text x="${R+10}" y="${48}" class="tick">median</text>`);
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
-  return {legend: legendUnits(us,true,ws)+meanLegend()+`<div class="hint">Satu titik = median satu kelompok × wilayah (angka di atasnya, menit); batang tebal = P25–P75; garis tipis = P10–P90 (antar-hex${S.bobot==="pop"?", dibobot penduduk kelompok":""}). Garis putus magenta = rata-rata penduduk. Angka kanan = rentang median antar-titik dalam satu layanan.</div>`, head:head.svg, body};
+  return {legend: legendUnits(us,true,ws)+meanLegend()+`<div class="hint">Satu titik = median satu kelompok × wilayah (angka di atasnya, menit); batang tebal = P25–P75; garis tipis = P10–P90 (antar-hex${S.bobot==="pop"?", dibobot penduduk kelompok":""}). Garis putus magenta = Rerata Penduduk. Angka kanan = rentang median antar-titik dalam satu layanan.</div>`, head:head.svg, body};
 }
 
 // ---------------- V2: dumbbell pusat ↔ non-pusat ----------------
@@ -627,7 +628,7 @@ function viewV3(){
       });
     });
     const m=popMean(b.r.it);
-    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-2,b.y+b.h-2,b.y+17,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (weighted mean)","","","","",+m.t.toFixed(2)]); }
+    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-2,b.y+b.h-2,b.y+17,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rerata Penduduk","","","","",+m.t.toFixed(2)]); }
     body+=labs;
   });
   body+=`</svg>`;
@@ -639,9 +640,10 @@ function viewV3(){
 }
 
 // ---------------- V4: heatmap median ----------------
-const HSTOPS=["#ffffd9","#edf8b1","#c7e9b4","#7fcdbb","#41b6c4","#1d91c0","#225ea8","#253494","#081d58"];
+const HSTOPS=["#1f5fa8","#2f8fc4","#4fb3a9","#8cc97a","#d4e26a","#f6d84a","#f8ad3a","#ec7a22","#c9521a"];   // cepat biru → hijau → kuning → oranye lambat
 function hcol(t){ t=Math.max(0,Math.min(1,t)); const p=t*(HSTOPS.length-1), i=Math.floor(p), f=p-i; if(i>=HSTOPS.length-1) return HSTOPS[HSTOPS.length-1];
   const a=HSTOPS[i], b=HSTOPS[i+1]; const h=(c,k)=>parseInt(c.substr(1+2*k,2),16); const m=(k)=>Math.round(h(a,k)+(h(b,k)-h(a,k))*f).toString(16).padStart(2,"0"); return `#${m(0)}${m(1)}${m(2)}`; }
+function hInk(fc){ const h=(k)=>parseInt(fc.substr(1+2*k,2),16)/255, L=0.2126*h(0)+0.7152*h(1)+0.0722*h(2); return L<0.42 ? "#fff" : "#152A28"; }
 function viewV4(){
   const us=units(), ws=wils(false), items=itemsActive();
   const rows=buildRows(us, ws, items);
@@ -655,7 +657,7 @@ function viewV4(){
   const HH=74; let hs=`<svg width="${W}" height="${HH}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect width="${W}" height="${HH}" fill="#fff"/>`;
   let i=0; while(i<cols.length){ let j=i; while(j+1<cols.length && cols[j+1].u===cols[i].u) j++;
     const x0=L+(i+MC)*cw, x1=L+(j+1+MC)*cw; hs+=`<text x="${(x0+x1)/2}" y="${HH-26}" text-anchor="middle" class="hdr" fill="${cols[i].u.g.color==="#9ecae1"?"#4f8fb8":cols[i].u.g.color}">${esc(SHORT[cols[i].u.g.key]+(S.gender==="gab"?"":" "+cols[i].u.sx[0]))}</text><line x1="${x0+3}" x2="${x1-3}" y1="${HH-21}" y2="${HH-21}" stroke="#152A28"/>`; i=j+1; }
-  hs+=`<text x="${L+cw/2}" y="${HH-26}" text-anchor="middle" class="hdr" fill="${MEANCOL}">Rerata</text><line x1="${L+3}" x2="${L+cw-3}" y1="${HH-21}" y2="${HH-21}" stroke="${MEANCOL}"/><text x="${L+cw/2}" y="${HH-8}" text-anchor="middle" class="tick">penduduk</text>`;
+  hs+=`<text x="${L+cw/2}" y="${HH-26}" text-anchor="middle" class="hdr" fill="${MEANCOL}">Rerata</text><line x1="${L+3}" x2="${L+cw-3}" y1="${HH-21}" y2="${HH-21}" stroke="${MEANCOL}"/><text x="${L+cw/2}" y="${HH-8}" text-anchor="middle" class="tick">Penduduk</text>`;
   cols.forEach((c,k)=>{ hs+=`<text x="${L+(k+MC)*cw+cw/2}" y="${HH-8}" text-anchor="middle" class="tick">${c.w.key==="non-pusat"?"Non-p.":c.w.label}</text>`; });
   // colour bar
   const bx=10, bw=180; for(let k=0;k<60;k++) hs+=`<rect x="${bx+k*bw/60}" y="22" width="${bw/60+0.5}" height="9" fill="${hcol(k/59)}"/>`;
@@ -665,15 +667,15 @@ function viewV4(){
   let body=`<svg width="${W}" height="${BH}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">`;
   const table=[["layanan","kategori","rerata_penduduk",...cols.map(c=>`${c.u.label} · ${c.w.label}`)]];
   rows.forEach((r,ri)=>{ const y=ri*ch; body+=itemLabelSVG(L,y+ch/2+4,r.it); const m=popMean(r.it); const tr=[ENG.itemLabel(r.it),ENG.itemKat(r.it),m?+m.t.toFixed(2):""];
-    if (m){ const t=tc(m.t); body+=`<rect x="${L+1.5}" y="${y+1.5}" width="${cw-3}" height="${ch-3}" fill="${hcol(t)}" stroke="${MEANCOL}" stroke-width="1.5" stroke-dasharray="4 2.5" data-tip="${esc(meanTip(r.it,fmt(m.t)+" menit"))}"/><text x="${L+cw/2}" y="${y+ch/2+4}" text-anchor="middle" class="cell" font-weight="700" fill="${t>0.55?"#fff":"#152A28"}" pointer-events="none">${fmt(m.t)}</text>`; }
+    if (m){ const t=tc(m.t); body+=`<rect x="${L+1.5}" y="${y+1.5}" width="${cw-3}" height="${ch-3}" fill="${hcol(t)}" stroke="${MEANCOL}" stroke-width="1.5" stroke-dasharray="4 2.5" data-tip="${esc(meanTip(r.it,fmt(m.t)+" menit"))}"/><text x="${L+cw/2}" y="${y+ch/2+4}" text-anchor="middle" class="cell" font-weight="700" fill="${hInk(hcol(t))}" pointer-events="none">${fmt(m.t)}</text>`; }
     cols.forEach((c,k)=>{ const p=r.per.find(p=>p.u===c.u); const cell=p&&p.cells[c.wi]; const x0=L+(k+MC)*cw;
       if(!cell){ body+=`<rect x="${x0+1}" y="${y+1}" width="${cw-2}" height="${ch-2}" fill="#F1F4F3"/><text x="${x0+cw/2}" y="${y+ch/2+4}" text-anchor="middle" class="cell" fill="#9aa">–</text>`; tr.push(""); return; }
       const t=tc(cell.st.p50), fc=hcol(t); body+=`<rect x="${x0+1}" y="${y+1}" width="${cw-2}" height="${ch-2}" fill="${fc}" data-tip="${esc(tipOf(r.it,cell.se,cell.st))}"/>`;
-      body+=`<text x="${x0+cw/2}" y="${y+ch/2+4}" text-anchor="middle" class="cell" fill="${t>0.55?"#fff":"#152A28"}" pointer-events="none">${fmt(cell.st.p50)}</text>`; tr.push(cell.st.p50); });
+      body+=`<text x="${x0+cw/2}" y="${y+ch/2+4}" text-anchor="middle" class="cell" fill="${hInk(fc)}" pointer-events="none">${fmt(cell.st.p50)}</text>`; tr.push(cell.st.p50); });
     table.push(tr); });
   body+=`</svg>`;
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
-  return {legend:meanLegend()+`<div class="hint">Kolom pertama (bingkai putus magenta) = rata-rata penduduk (weighted mean). Sel lain = median menit (antar-hex${S.bobot==="pop"?", dibobot penduduk kelompok":""}) untuk satu layanan × kelompok × wilayah. Makin gelap = makin lama. Sel abu-abu “–” = kelompok itu tidak punya kolom untuk layanan tersebut. Arahkan kursor ke sel untuk P10–P90.</div>`, head:head.svg, body};
+  return {legend:meanLegend()+`<div class="hint">Kolom pertama (bingkai putus magenta) = Rerata Penduduk (weighted mean). Sel lain = median menit (antar-hex${S.bobot==="pop"?", dibobot penduduk kelompok":""}) untuk satu layanan × kelompok × wilayah. Biru = cepat → hijau → kuning → oranye = lama. Sel abu-abu “–” = kelompok itu tidak punya kolom untuk layanan tersebut. Arahkan kursor ke sel untuk P10–P90.</div>`, head:head.svg, body};
 }
 
 // ---------------- helpers for target views ----------------
@@ -694,7 +696,7 @@ function viewTimeline(){
   }).filter(r=>r.pts.length);
   if (S.tlSort==="cepat") rows.sort((a,b)=>a.mid-b.mid); else if (S.tlSort==="lambat") rows.sort((a,b)=>b.mid-a.mid);
   const mpts=items.map(it=>{ const m=popMean(it); return m ? {it, v:m.t} : null; }).filter(Boolean);
-  if (mpts.length) rows.unshift({isMean:true, se:{label:"Rata-rata penduduk (weighted mean)", g:{color:MEANCOL}}, pts:mpts, max:Math.max(...mpts.map(p=>p.v))});
+  if (mpts.length) rows.unshift({isMean:true, se:{label:"Rerata Penduduk", g:{color:MEANCOL}}, pts:mpts, max:Math.max(...mpts.map(p=>p.v))});
   const {W}=dims(); const L=250, R=W-50, rowH= S.level===2 ? 58 : 44;
   let max=0; rows.forEach(r=>{ if(r.max>max) max=r.max; }); max = S.vmax==="auto" ? Math.min(Math.ceil(max/5)*5+5,300) : +S.vmax;
   const X=makeX(max,L,R); const x=X.x;
@@ -720,7 +722,7 @@ function viewTimeline(){
   body+=`</svg>`;
   const head=headAxis(W,X.raw,X.ticks,L,R,`Menit eksak agar ${S.target}% penduduk kelompok terlayani (${S.jalur==="1"?"k=1":"k=5"})`);
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
-  return {legend: katLegend()+meanLegend()+`<div class="hint">Baris pertama (latar merah muda) = rata-rata penduduk (weighted mean menit, bukan P${S.target}) sebagai pembanding. Baris lain: satu baris = satu kelompok × wilayah. Tiap titik = satu ${S.level===1?"subkategori":"kategori"}; posisinya = menit eksak saat ${S.target}% penduduk kelompok di wilayah itu sudah terlayani (kuantil ${S.target}% berbobot). Garis abu = rentang tercepat–terlambat; garis merah putus = 15 dan 30 menit.</div>`, head:head.svg, body};
+  return {legend: katLegend()+meanLegend()+`<div class="hint">Baris pertama (latar merah muda) = Rerata Penduduk (weighted mean menit, bukan P${S.target}) sebagai pembanding. Baris lain: satu baris = satu kelompok × wilayah. Tiap titik = satu ${S.level===1?"subkategori":"kategori"}; posisinya = menit eksak saat ${S.target}% penduduk kelompok di wilayah itu sudah terlayani (kuantil ${S.target}% berbobot). Garis abu = rentang tercepat–terlambat; garis merah putus = 15 dan 30 menit.</div>`, head:head.svg, body};
 }
 
 // ---------------- V6: kurva capaian ----------------
@@ -742,7 +744,7 @@ function viewKurva(){
     body+=shapeSVG(WSHAPE[se.w.key],x(v),y(S.target),4,col,se.u.hollow,`${se.label}: ${S.target}% terlayani pada ${fmt(v)} menit`);
     c.filter((_,k)=>k%10===0).forEach(p=>table.push([se.label,+p[0].toFixed(1),+p[1].toFixed(2)]));
   });
-  const mm=popMean(it); if (mm){ body+=meanMark(it,x(mm.t),R,T,B,T+10,`Rata-rata penduduk ${fmt(mm.t)}`); table.push(["Rata-rata penduduk (weighted mean)",+mm.t.toFixed(2),""]); }
+  const mm=popMean(it); if (mm){ body+=meanMark(it,x(mm.t),R,T,B,T+10,`Rerata Penduduk ${fmt(mm.t)}`); table.push(["Rerata Penduduk",+mm.t.toFixed(2),""]); }
   body+=`<text x="18" y="${(T+B)/2}" transform="rotate(-90 18 ${(T+B)/2})" text-anchor="middle" class="axlab">% penduduk kelompok terlayani</text></svg>`;
   const head=headAxis(W,X.raw,X.ticks,L,R,`${ENG.itemLabel(it)} · menit (${S.jalur==="1"?"k=1":"k=5"})`);
   S.lastTable=table; S.lastSvg=compose(W,head,body,B+14);
@@ -754,12 +756,13 @@ function viewKurva(){
 
 // ---------------- V7: radar ----------------
 function radarSVG(segs, max, title){
-  const KATS=ENG.KAT.map(k=>k.key), n=KATS.length, cx=330, cy=250, Rr=180, Wv=660, Hv=500;
+  const KATS=ENG.KAT.map(k=>k.key), n=KATS.length, cx=270, cy=205, Rr=140, Wv=540, Hv=410;
   const ang=(i)=> Math.PI*2*i/n - Math.PI/2; const pt=(i,r)=>[cx+r*Math.cos(ang(i)), cy+r*Math.sin(ang(i))];
   const rad=(m)=> Math.min(m,max)/max*Rr;
-  const rings=[5,10,15,20,30,45,60,90,120,180,300].filter(t=>t<max).concat([max]);
+  const step = max<=30?5 : max<=60?10 : max<=150?15 : max<=240?30 : 60;   // cincin konsentris tiap `step` menit
+  const rings=[]; for (let t=step;t<max-1e-9;t+=step) rings.push(t); rings.push(max);
   let s=`<svg viewBox="0 0 ${Wv} ${Hv}" width="${Wv}" height="${Hv}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">`;
-  rings.forEach((t,i)=>{ s+=`<circle cx="${cx}" cy="${cy}" r="${rad(t).toFixed(1)}" fill="${i===rings.length-1?"#fff":"none"}" stroke="#c3cdcb" stroke-width="${i===rings.length-1?1.3:1}"/>`; });
+  rings.forEach((t,i)=>{ s+=`<circle cx="${cx}" cy="${cy}" r="${rad(t).toFixed(1)}" fill="${i===rings.length-1?"#fff":"none"}" stroke="${i===rings.length-1?"#9fadab":"#bcc6c4"}" stroke-width="${i===rings.length-1?1.3:0.9}"/>`; });
   rings.forEach(t=>{ s+=`<text x="${cx+3}" y="${(cy-rad(t)+10).toFixed(1)}" class="mini" fill="#4B5F5D">${t===max&&S.vmax==="auto"?"≥"+t:t}</text>`; });
   KATS.forEach((k,i)=>{ const [ox,oy]=pt(i,Rr), [lx,ly]=pt(i,Rr+22); const c=Math.cos(ang(i)); const anc=c>0.3?"start":c<-0.3?"end":"middle";
     s+=`<line x1="${cx}" y1="${cy}" x2="${ox.toFixed(1)}" y2="${oy.toFixed(1)}" stroke="#c3cdcb" stroke-width="1"/>`;
@@ -782,7 +785,7 @@ function viewRadar(){
   const val=(u,w)=>{ const se=mkSeries(u,w); const v={}; KATS.forEach(k=>{ const H=histFor(se,k); v[k]= H&&H.st ? ENG.quantile(H,q) : null; }); return {se,v}; };
   const all=[]; us.forEach(u=>ws.forEach(w=>all.push(val(u,w))));
   const mv={}; KATS.forEach(k=>{ const m=popMean(k); mv[k]= m ? m.t : null; });
-  const meanSeg={label:"Rata-rata penduduk (weighted mean)", v:mv, color:MEANCOL, dash:"4 2.5", shape:"circle", hollow:true, stat:"weighted mean"};
+  const meanSeg={label:"Rerata Penduduk", v:mv, color:MEANCOL, dash:"4 2.5", shape:"circle", hollow:true, stat:"weighted mean"};
   let mx=0; [...all,{v:mv}].forEach(a=>KATS.forEach(k=>{ if(a.v[k]!=null && a.v[k]>mx) mx=a.v[k]; }));
   const max = S.vmax==="auto" ? Math.min(Math.ceil(mx/5)*5,300) : +S.vmax;
   let charts=[];
@@ -798,7 +801,7 @@ function viewRadar(){
     html+=`<div class="radar-card"><div class="radar-title">${esc(c.title)}</div>${sv}<div class="radar-legend">${c.segs.map(sg=>`<span class="item"><svg width="26" height="12"><line x1="1" x2="25" y1="6" y2="6" stroke="${sg.color}" stroke-width="2" stroke-dasharray="${sg.dash}"/></svg>${esc(sg.label)}</span>`).join("")}</div></div>`; });
   html+=`</div>`;
   S.lastSvg=svgs[0]||null;
-  return {legend:meanLegend()+`<div class="hint">Poligon putus magenta = rata-rata penduduk (weighted mean menit, bukan P${S.target}). Satu sumbu = satu kategori (7 kategori, level kategori). Jarak titik dari pusat = menit eksak saat ${S.target}% penduduk kelompok terlayani: makin dekat pusat = makin cepat. Cincin abu = 5, 10, 15, 20, 30 … menit. Kategori yang tidak berlaku untuk kelompok itu (mis. Kantor untuk anak) dilewati, bukan digambar di pusat. ${charts.length>1?"Tombol Unduh gambar mengambil radar pertama.":""}</div>`, head:"", body:html};
+  return {legend:meanLegend()+`<div class="hint">Poligon putus magenta = Rerata Penduduk (weighted mean menit, bukan P${S.target}). Satu sumbu = satu kategori (7 kategori, level kategori). Jarak titik dari pusat = menit eksak saat ${S.target}% penduduk kelompok terlayani: makin dekat pusat = makin cepat. Cincin abu = kelipatan menit tetap (5, 10, 15, 30 atau 60 menit, menyesuaikan batas radar); lingkar terluar = batas radar. Kategori yang tidak berlaku untuk kelompok itu (mis. Kantor untuk anak) dilewati, bukan digambar di pusat. ${charts.length>1?"Tombol Unduh gambar mengambil radar pertama.":""}</div>`, head:"", body:html};
 }
 
 const SNIDATA={"items": {"Masjid": {"sni": ["musholla", "masjidw"], "note": "OSM menggabungkan musholla dan masjid", "n": 4699, "ratio": 0.11, "pp": 250.0}, "Halte Bus": {"sni": ["nd"], "note": "", "n": 3799, "ratio": null, "pp": null}, "Tempat Olahraga": {"sni": ["olahKel", "olahKec"], "note": "", "n": 3528, "ratio": 9.882, "pp": 30000.0}, "TK/PAUD": {"sni": ["tk"], "note": "", "n": 2019, "ratio": 0.236, "pp": 1250.0}, "Resto": {"sni": ["nd"], "note": "", "n": 3037, "ratio": null, "pp": null}, "SD/Sederajat": {"sni": ["sd"], "note": "", "n": 1569, "ratio": 0.235, "pp": 1600.0}, "Minimarket": {"sni": ["pertokoan"], "note": "", "n": 1306, "ratio": 0.732, "pp": 6000.0}, "Klinik": {"sni": ["balaipeng", "dokter", "bkia"], "note": "OSM menggabungkan klinik, dokter, bidan", "n": 925, "ratio": 0.216, "pp": 2500.0}, "SMA/SMK/Sederajat": {"sni": ["smu"], "note": "", "n": 779, "ratio": 0.349, "pp": 4800.0}, "Taman": {"sni": ["tamanRT", "tamanRW"], "note": "", "n": 1009, "ratio": 0.024, "pp": 250.0}, "SMP/Sederajat": {"sni": ["sltp"], "note": "", "n": 654, "ratio": 0.293, "pp": 4800.0}, "Gereja": {"sni": ["lain"], "note": "", "n": 685, "ratio": null, "pp": null}, "Puskesmas": {"sni": ["pustu", "puskesmas"], "note": "OSM menggabungkan puskesmas dan pustu", "n": 358, "ratio": 4.022, "pp": 120000.0}, "Layanan dan Jasa Lainnya": {"sni": ["nd"], "note": "", "n": 627, "ratio": null, "pp": null}, "Posyandu": {"sni": ["posyandu"], "note": "", "n": 598, "ratio": 0.07, "pp": 1250.0}, "Kantor Kelurahan": {"sni": ["kantorKel"], "note": "", "n": 262, "ratio": 0.734, "pp": 30000.0}, "Warung/Toko": {"sni": ["warung"], "note": "", "n": 475, "ratio": 0.011, "pp": 250.0}, "Pasar": {"sni": ["pasarL"], "note": "", "n": 253, "ratio": 0.709, "pp": 30000.0}, "Toko Lainnya": {"sni": ["nd"], "note": "", "n": 384, "ratio": null, "pp": null}, "Apotek/Farmasi": {"sni": ["apotik"], "note": "", "n": 304, "ratio": 0.852, "pp": 30000.0}, "Rumah Sakit": {"sni": ["nd"], "note": "", "n": 356, "ratio": null, "pp": null}, "Perguruan Tinggi": {"sni": ["nd"], "note": "", "n": 231, "ratio": null, "pp": null}, "Balai Warga / Pusat Komunitas": {"sni": ["balaiw"], "note": "", "n": 306, "ratio": 0.071, "pp": 2500.0}, "Supermarket": {"sni": ["pasarL"], "note": "pendekatan: dipasangkan ke pusat pertokoan kelurahan", "n": 215, "ratio": 0.602, "pp": 30000.0}, "Emergency": {"sni": ["damkarKel", "damkarKec"], "note": "OSM fire_station; SNI mengatur pos pemadam kebakaran (Tabel 6)", "n": 169, "ratio": null, "pp": null}, "Kantor RW": {"sni": ["balaipert"], "note": "pendekatan: SNI tidak menyebut kantor RW, dipasangkan ke balai pertemuan RW", "n": 211, "ratio": 0.049, "pp": 2500.0}, "Stasiun KA": {"sni": ["nd"], "note": "", "n": 80, "ratio": null, "pp": null}, "Tempat Ibadah Lain": {"sni": ["lain"], "note": "", "n": 214, "ratio": null, "pp": null}, "Kantor Kecamatan": {"sni": ["kantorKec"], "note": "", "n": 43, "ratio": 0.483, "pp": 120000.0}, "Perpustakaan / Taman Baca": {"sni": ["tbaca"], "note": "", "n": 57, "ratio": 0.013, "pp": 2500.0}, "Situs Bersejarah & Budaya": {"sni": ["nd"], "note": "", "n": 94, "ratio": null, "pp": null}, "Terminal Bus": {"sni": ["nd"], "note": "", "n": 68, "ratio": null, "pp": null}}, "sni": {"warung": {"name": "Toko / warung", "orde": "RT", "pp": 250, "rad": 300, "tab": "T14"}, "musholla": {"name": "Musholla / langgar", "orde": "RT", "pp": 250, "rad": 100, "tab": "T13"}, "tamanRT": {"name": "Taman / tempat main RT", "orde": "RT", "pp": 250, "rad": 100, "tab": "T16"}, "posyandu": {"name": "Posyandu", "orde": "RT–RW", "pp": 1250, "rad": 500, "tab": "T12"}, "tk": {"name": "Taman kanak-kanak", "orde": "RW", "pp": 1250, "rad": 500, "tab": "T8"}, "sd": {"name": "Sekolah dasar", "orde": "RW", "pp": 1600, "rad": 1000, "tab": "T8"}, "masjidw": {"name": "Mesjid warga", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T13"}, "tamanRW": {"name": "Taman / tempat main RW", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T16"}, "balaipeng": {"name": "Balai pengobatan warga", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T12"}, "tbaca": {"name": "Taman bacaan", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T8"}, "balaiw": {"name": "Balai warga / pertemuan", "orde": "RW", "pp": 2500, "rad": 100, "tab": "T15"}, "balaipert": {"name": "Balai pertemuan (RW)", "orde": "RW", "pp": 2500, "rad": null, "tab": "T6"}, "dokter": {"name": "Tempat praktek dokter", "orde": "RW–Kelurahan", "pp": 5000, "rad": 1500, "tab": "T12"}, "pertokoan": {"name": "Pertokoan", "orde": "RW–Kelurahan", "pp": 6000, "rad": 2000, "tab": "T14"}, "sltp": {"name": "SLTP", "orde": "Kelurahan", "pp": 4800, "rad": 1000, "tab": "T8"}, "smu": {"name": "SMU", "orde": "Kelurahan", "pp": 4800, "rad": 3000, "tab": "T8"}, "pustu": {"name": "Puskesmas pembantu", "orde": "Kelurahan", "pp": 30000, "rad": 1500, "tab": "T12"}, "apotik": {"name": "Apotik / rumah obat", "orde": "Kelurahan", "pp": 30000, "rad": 1500, "tab": "T12"}, "bkia": {"name": "BKIA / klinik bersalin", "orde": "Kelurahan", "pp": 30000, "rad": 4000, "tab": "T12"}, "pasarL": {"name": "Pusat pertokoan & pasar lingkungan", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T14"}, "olahKel": {"name": "Taman & lapangan olahraga (kel.)", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T16"}, "kantorKel": {"name": "Kantor kelurahan", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T6"}, "damkarKel": {"name": "Pos pemadam kebakaran (kel.)", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T6"}, "puskesmas": {"name": "Puskesmas & balai pengobatan", "orde": "Kecamatan", "pp": 120000, "rad": 3000, "tab": "T12"}, "olahKec": {"name": "Taman & lapangan olahraga (kec.)", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T16"}, "kantorKec": {"name": "Kantor kecamatan", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T6"}, "damkarKec": {"name": "Pos pemadam kebakaran (kec.)", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T6"}, "lain": {"name": "Ibadah agama lain (tidak ditetapkan)", "orde": "Tidak diatur", "pp": null, "rad": null, "tab": "T13"}, "nd": {"name": "Tidak ada di SNI 03-1733-2004", "orde": "Tidak diatur", "pp": null, "rad": null, "tab": ""}}};
@@ -876,10 +879,10 @@ function viewSNI(){
   const head={svg:hs,h:HH2};
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
   const lg=`<div class="legend">`+us.map(u=>`<span class="item"><svg width="16" height="14">${shapeSVG("circle",8,7,4.5,u.g.color,u.hollow)}</svg>${esc(u.label)} · ${fmt(uSpeed(u),2)} km/jam</span>`).join("")+
-   `<span class="sep"></span>${wilLegend(ws)}<span class="item"><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#111" stroke-width="2"/></svg>Radius SNI (dikonversi dengan kecepatan kelompok di baris itu)</span>`+
+   `<span class="sep"></span>${wilLegend(ws)}<span class="item"><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#111" stroke-width="2"/></svg>Radius SNI (menit, kecepatan kelompok baris itu)</span>`+
    (!unitM?`<span class="item"><svg width="16" height="14"><line x1="8" y1="0" x2="8" y2="14" stroke="#B5442E" stroke-width="1.5" stroke-dasharray="4 2"/></svg>Garis patokan menit</span>`:"")+`</div>`+
-   meanLegend()+`<div class="legend"><b style="font-size:13px">Warna garis = orde SNI:</b>`+ORDE.map(o=>`<span class="item"><svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="${OC[o]}" stroke-width="3" ${o==="Tidak diatur"?'stroke-dasharray="4 3"':""}/></svg>${o}</span>`).join("")+`</div><div class="hint" style="margin-top:2px">⚠ = <b>dugaan kurang terpetakan di OSM</b>: jumlah POI OSM layanan ini kurang dari 20% jumlah yang dibutuhkan menurut SNI (kebutuhan = penduduk ${esc(S.dataset||"kota")} ÷ penduduk pendukung SNI). Menit layanan bertanda ⚠ bisa lebih lama dari kenyataan karena POI terdekat mungkin tidak tercatat, jadi baca sebagai batas atas. Penduduk ${esc(S.dataset||"kota")} = total WorldPop di parquet (${Math.round(jktPop()).toLocaleString('id-ID')} jiwa, usia 5+; balita 0–4 tidak ada di data). Angka penduduk pendukung masih dari draf Tabel X (belum dicek ke SNI). Arahkan kursor ke nama layanan untuk melihat rasionya.</div>`;
-  return {legend: lg+`<div class="hint">Kiri: sama dengan Versi 2. Median menit dari kolom ${S.jalur==="1"?"t1":"t5"} per kelompok (${S.bobot==="pop"?"dibobot penduduk kelompok":"per hex"}), per wilayah yang dicentang, mengikuti filter panel kiri. ${unitM?"Mode meter: menit × kecepatan kelompok (L+P = rata-rata kecepatan L dan P).":"Radius SNI diubah ke menit dengan kecepatan kelompok di baris itu (t = 60·r / 1000·v)."} Kanan: sarana SNI per orde. Arahkan kursor ke nama layanan atau sarana SNI untuk menyorot pasangannya.</div>`, head:head.svg, body};
+   meanLegend()+`<div class="legend"><b style="font-size:11.5px">Warna garis = orde SNI:</b>`+ORDE.map(o=>`<span class="item"><svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="${OC[o]}" stroke-width="3" ${o==="Tidak diatur"?'stroke-dasharray="4 3"':""}/></svg>${o}</span>`).join("")+`</div><div class="hint" style="margin-top:2px">⚠ = <b>dugaan kurang terpetakan di OSM</b>: jumlah POI OSM layanan ini kurang dari 20% jumlah yang dibutuhkan menurut SNI (kebutuhan = penduduk ${esc(S.dataset||"kota")} ÷ penduduk pendukung SNI). Menit layanan bertanda ⚠ bisa lebih lama dari kenyataan karena POI terdekat mungkin tidak tercatat, jadi baca sebagai batas atas. Penduduk ${esc(S.dataset||"kota")} = total WorldPop di parquet (${Math.round(jktPop()).toLocaleString('id-ID')} jiwa, usia 5+; balita 0–4 tidak ada di data). Angka penduduk pendukung masih dari draf Tabel X (belum dicek ke SNI). Arahkan kursor ke nama layanan untuk melihat rasionya.</div>`;
+  return {legend: lg+`<div class="hint">Kiri: sama dengan tab 2 (Pusat vs Nonpusat). Median menit dari kolom ${S.jalur==="1"?"t1":"t5"} per kelompok (${S.bobot==="pop"?"dibobot penduduk kelompok":"per hex"}), per wilayah yang dicentang, mengikuti filter panel kiri. ${unitM?"Mode meter: menit × kecepatan kelompok (L+P = rata-rata kecepatan L dan P).":"Radius SNI diubah ke menit dengan kecepatan kelompok di baris itu (t = 60·r / 1000·v)."} Kanan: sarana SNI per orde. Arahkan kursor ke nama layanan atau sarana SNI untuk menyorot pasangannya.</div>`, head:head.svg, body};
 }
 
 // ---------------- legend layout ----------------
@@ -892,8 +895,17 @@ function layoutLegend(html){
     [...el.children].forEach(c=>{ if (c.classList.contains("sep")) flush(); else if (c.tagName==="B"){ flush(); cur.title=c.innerHTML.replace(/:\s*$/,""); } else if (c.classList.contains("item")) cur.items.push(c.outerHTML); });
     flush();
   });
-  texts.sort((x,y)=> /Rata-rata penduduk<\/b>/.test(x) - /Rata-rata penduduk<\/b>/.test(y));   // penjelasan tampilan dulu, rata-rata penduduk terakhir
-  return `<div class="lg-wrap">${groups.map(g=>`<div class="lg-group">${g.title?`<div class="lg-title">${g.title}</div>`:""}<div class="lg-sym">${g.items.join("")}</div></div>`).join("")}<div class="lg-text">${texts.join("")}</div></div>`;
+  texts.sort((x,y)=> /Rerata Penduduk<\/b>/.test(x) - /Rerata Penduduk<\/b>/.test(y));   // penjelasan tampilan dulu, rata-rata penduduk terakhir
+  // kolom simbol: maks. ROWS baris; kelompok kecil berbagi kolom (dipisah jarak), kelompok besar dipecah
+  const ROWS=4, cols=[];
+  groups.forEach(g=>{
+    const rows=(g.title?[`<div class="lg-title">${g.title}</div>`]:[]).concat(g.items);
+    if (rows.length<=ROWS){ const last=cols[cols.length-1];
+      if (last && last.packable && last.n+rows.length<=ROWS){ last.html.push('<div class="gap"></div>',...rows); last.n+=rows.length; }
+      else cols.push({html:rows.slice(), n:rows.length, packable:true}); }
+    else for (let i=0;i<rows.length;i+=ROWS) cols.push({html:rows.slice(i,i+ROWS), n:Math.min(ROWS,rows.length-i), packable:false});
+  });
+  return `<div class="lg-wrap"><div class="lg-syms">${cols.map(c=>`<div class="lg-col">${c.html.join("")}</div>`).join("")}</div><div class="lg-text">${texts.join("")}</div></div>`;
 }
 
 // ---------------- render ----------------
@@ -929,7 +941,7 @@ function renderControls(){
      (S.ridgeType==="batang"?`<label>Lebar batang <select data-k="binW">${opt([["auto","Otomatis"],["0.5","0,5 menit"],["1","1 menit"],["2","2 menit"],["5","5 menit"]],S.binW)}</select></label>`:"")+
      `<label>Tinggi punggung <select data-k="ridgeNorm">${opt([["item","Sebanding dalam satu layanan"],["ridge","Dinormalkan per punggung"]],S.ridgeNorm)}</select></label>`;
   if (V==="radar") h+=`<span class="hint" style="margin:0">Radar selalu memakai level kategori.</span>`;
-  if (V==="sni"){ h=`<label>Urutkan <select data-k="sort">${opt([["median","Median seri pertama"],["kategori","Kategori"]],S.sort)}</select></label>`+(S.sort==="kategori"?within:"")+`<label>Satuan <select data-k="sniUnit">${opt([["t","Menit (data t1/t5)"],["m","Meter (menit × kecepatan kelompok)"]],S.sniUnit)}</select></label><label>Skala <select data-k="sniScale">${opt([["log","Log"],["linear","Linear"]],S.sniScale)}</select></label><label>Batas sumbu <select data-k="vmax">${opt(vmaxOpts,S.vmax)}</select></label>`+(S.sniUnit==="t"?`<label>Garis patokan (menit) <input data-k="patokTxt" value="${S.patok.join(", ")}" style="width:80px;font:inherit;font-size:14px;padding:3px 5px;border:1px solid var(--line);border-radius:6px"></label>`:"")+`<span class="hint" style="margin:0">Selalu level subkategori.</span>`; }
+  if (V==="sni"){ h=`<label>Urutkan <select data-k="sort">${opt([["median","Median seri pertama"],["kategori","Kategori"]],S.sort)}</select></label>`+(S.sort==="kategori"?within:"")+`<label>Satuan <select data-k="sniUnit">${opt([["t","Menit (data t1/t5)"],["m","Meter (menit × kecepatan kelompok)"]],S.sniUnit)}</select></label><label>Skala <select data-k="sniScale">${opt([["log","Log"],["linear","Linear"]],S.sniScale)}</select></label><label>Batas sumbu <select data-k="vmax">${opt(vmaxOpts,S.vmax)}</select></label>`+(S.sniUnit==="t"?`<label>Garis patokan (menit) <input data-k="patokTxt" value="${S.patok.join(", ")}" style="width:80px;font:inherit;font-size:12px;padding:3px 5px;border:1px solid var(--line);border-radius:6px"></label>`:"")+`<span class="hint" style="margin:0">Selalu level subkategori.</span>`; }
   $("viewCtl").innerHTML=h;
   $("viewCtl").querySelectorAll("[data-k]").forEach(el=>{
     const k=el.dataset.k;
