@@ -465,8 +465,14 @@ function viewV1(){
 }
 
 // ---------------- V2: dumbbell pusat ↔ non-pusat ----------------
+// penanda wilayah untuk dumbbell (V2, SNI): pusat bulat penuh, wilayah lain bentuk kosong
+function wilMark(c, x, yy, u, tip){ const k=c.se.w.key; return shapeSVG(WSHAPE[k], x, yy, k==="pusat"?4:3.6, u.g.color, k==="pusat"?u.hollow:true, tip); }
+function wilLegend(ws){ return ws.map(w=>`<span class="item"><svg width="16" height="14">${shapeSVG(WSHAPE[w.key],8,7,4.3,"#4B5F5D",w.key!=="pusat")}</svg>${esc(w.label)}</span>`).join(""); }
+function dumbbellLine(cells, conv, x, yy, col){ const ms=cells.filter(Boolean).map(c=>conv(c)); if (ms.length<2) return "";
+  return `<line x1="${x(Math.min(...ms))}" x2="${x(Math.max(...ms))}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="2.2" opacity=".55"/>`; }
 function viewV2(){
-  const us=units(), ws=wils(true), items=itemsActive();
+  const us=units(), ws=wils(false), items=itemsActive();
+  const iP=ws.findIndex(w=>w.key==="pusat"), iN=ws.findIndex(w=>w.key==="non-pusat"), hasD=iP>=0&&iN>=0;
   const rows=buildRows(us, ws, items);
   const {W,L,R}=dims(); const lineH=12, pad=8;
   let vals=[]; rows.forEach(r=>r.per.forEach(p=>p.cells.forEach(c=>{ if(c) vals.push(c.st.p50); })));
@@ -474,27 +480,27 @@ function viewV2(){
   let y=0; const blocks=rows.map(r=>{ const h=pad*2+r.per.length*lineH; const b={r,y,h}; y+=h; return b; });
   const BH=y+6;
   let body=`<svg width="${W}" height="${BH}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">`+grid(X.raw,X.ticks,0,y);
-  const table=[["layanan","kategori","kelompok","median_pusat","median_nonpusat","selisih_np_minus_p"]];
+  const table=[["layanan","kategori","kelompok",...ws.map(w=>`median_${w.key.replace("-","")}`),...(hasD?["selisih_np_minus_p"]:[])]];
   blocks.forEach((b,bi)=>{
     if (bi%2===0) body+=`<rect x="0" y="${b.y}" width="${W}" height="${b.h}" fill="#F6F8F8"/>`;
     body+=itemLabelSVG(L,b.y+b.h/2+4,b.r.it);
     let yy=b.y+pad+lineH/2; const diffs=[];
     b.r.per.forEach(p=>{
-      const [cp,cn]=p.cells; const col=p.u.g.color;
-      if (cp&&cn){ body+=`<line x1="${x(cp.st.p50)}" x2="${x(cn.st.p50)}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="2.2" opacity=".55"/>`; diffs.push(cn.st.p50-cp.st.p50); }
-      if (cp) body+=shapeSVG("circle",x(cp.st.p50),yy,4,col,p.u.hollow,tipOf(b.r.it,cp.se,cp.st));
-      if (cn) body+=shapeSVG("square",x(cn.st.p50),yy,3.6,col,true,tipOf(b.r.it,cn.se,cn.st));
-      table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),p.u.label,cp?cp.st.p50:"",cn?cn.st.p50:"",(cp&&cn)?+(cn.st.p50-cp.st.p50).toFixed(1):""]);
+      const col=p.u.g.color, cp=hasD?p.cells[iP]:null, cn=hasD?p.cells[iN]:null;
+      body+=dumbbellLine(p.cells, c=>c.st.p50, x, yy, col);
+      if (cp&&cn) diffs.push(cn.st.p50-cp.st.p50);
+      p.cells.forEach(c=>{ if (c) body+=wilMark(c, x(c.st.p50), yy, p.u, tipOf(b.r.it,c.se,c.st)); });
+      table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),p.u.label,...p.cells.map(c=>c?c.st.p50:""),...(hasD?[(cp&&cn)?+(cn.st.p50-cp.st.p50).toFixed(1):""]:[])]);
       yy+=lineH;
     });
     if (diffs.length){ const a=Math.min(...diffs), z=Math.max(...diffs); body+=`<text x="${R+10}" y="${b.y+b.h/2+4}" class="tick">${a>=0?"+":""}${fmt(a)}${z>a?" … "+(z>=0?"+":"")+fmt(z):""}</text>`; }
   });
   body+=`</svg>`;
-  const head=headAxis(W,X.raw,X.ticks,L,R,`Median ${axisLabel().toLowerCase()}`,`<text x="${R+10}" y="${40}" class="tick">Δ np − p</text>`);
+  const head=headAxis(W,X.raw,X.ticks,L,R,`Median ${axisLabel().toLowerCase()}`,hasD?`<text x="${R+10}" y="${40}" class="tick">Δ np − p</text>`:"");
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
   const lg=`<div class="legend">`+us.map(u=>`<span class="item"><svg width="16" height="14">${shapeSVG("circle",8,7,4.5,u.g.color,u.hollow)}</svg>${esc(u.label)}</span>`).join("")+
-    `<span class="sep"></span><span class="item"><svg width="16" height="14">${shapeSVG("circle",8,7,4.5,"#4B5F5D",false)}</svg>Pusat (bulat penuh)</span><span class="item"><svg width="16" height="14">${shapeSVG("square",8,7,4,"#4B5F5D",true)}</svg>Non-pusat (kotak kosong)</span></div>`;
-  return {legend: lg+`<div class="hint">Satu garis = satu kelompok: median pusat dihubungkan ke median non-pusat. Garis panjang = beda pusat vs non-pusat besar. Angka kanan = selisih median (non-pusat − pusat), rentang antar-kelompok. Versi ini selalu memakai pusat dan non-pusat, apa pun centang wilayah.</div>`, head:head.svg, body};
+    `<span class="sep"></span>${wilLegend(ws)}</div>`;
+  return {legend: lg+`<div class="hint">Satu garis = satu kelompok: median tiap wilayah yang dicentang di panel kiri dihubungkan (pusat = bulat penuh, wilayah lain = bentuk kosong). Garis panjang = beda antar-wilayah besar.${hasD?" Angka kanan = selisih median (non-pusat − pusat), rentang antar-kelompok.":" Selisih non-pusat − pusat hanya tampil bila keduanya dicentang."}</div>`, head:head.svg, body};
 }
 
 // ---------------- V3: ridgeline ----------------
@@ -723,7 +729,7 @@ function uSpeed(u){ return u.sx.reduce((a,s)=>a+u.g.v[s],0)/u.sx.length; }
 function jktPop(){ if(S._pop) return S._pop; let t=0; S.names.filter(n=>n.startsWith("pop_")).forEach(c=>{ const a=S.cols.get(c); if(a) for(let i=0;i<a.length;i++){ const v=a[i]; if(v>0) t+=v; } }); return S._pop=t; }
 function ratioOf(info){ return (info&&info.pp&&info.n!=null) ? info.n/(jktPop()/info.pp) : null; }
 function viewSNI(){
-  const us=units(), ws=wils(true);
+  const us=units(), ws=wils(false);
   const items=ENG.itemsForLevel(1).filter(it=> S.kats.has(ENG.itemKat(it)));
   const rows=buildRows(us, ws, items);
   const {W}=dims(); const L=230, SX=L, SW=Math.round((W-L)*0.42), SR=SX+SW, LR=SR+24, RX=Math.round(SR+(W-SR)*0.42), RW=W-RX-10;
@@ -749,7 +755,7 @@ function viewSNI(){
   body+=ticks.map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${hL}" stroke="#E7ECEB"/>`).join("");
   if (!unitM) (S.patok||[]).filter(m=>m<=max).forEach(m=> body+=`<line x1="${x(m)}" x2="${x(m)}" y1="0" y2="${hL}" stroke="#B5442E" stroke-width="1.4" stroke-dasharray="5 3"/>`);
   let links="", left="";
-  const table=[["layanan","kelompok",`median_pusat_${unitM?"m":"menit"}`,`median_nonpusat_${unitM?"m":"menit"}`,"sarana_SNI","orde","radius_SNI_m",`radius_SNI_${unitM?"m":"menit"}`]];
+  const table=[["layanan","kelompok",...ws.map(w=>`median_${w.key.replace("-","")}_${unitM?"m":"menit"}`),"sarana_SNI","orde","radius_SNI_m",`radius_SNI_${unitM?"m":"menit"}`]];
   blocks.forEach((b,bi)=>{
     const lab=ENG.itemLabel(b.r.it), info=SNIDATA.items[lab]||{sni:["nd"]}, yc=b.y+b.h/2;
     const rto=ratioOf(info); const warn = rto!=null && rto<0.2 ? " ⚠" : "";
@@ -757,13 +763,12 @@ function viewSNI(){
     if (bi%2===0) left+=`<rect x="0" y="${b.y}" width="${LR}" height="${b.h}" fill="#F6F8F8"/>`; else left+=`<rect x="0" y="${b.y}" width="${LR}" height="${b.h}" fill="transparent"/>`;
     left+=`<text x="${L-10}" y="${yc+4}" text-anchor="end" class="rowlab" fill="${ENG.katColor(ENG.itemKat(b.r.it))}" data-tip="${esc(`${lab}\nJumlah POI OSM: ${info.n!=null?info.n.toLocaleString('id-ID'):"–"}`+(rto!=null?`\nKebutuhan SNI: ${Math.round(jktPop()/info.pp).toLocaleString('id-ID')} (= ${Math.round(jktPop()).toLocaleString('id-ID')} jiwa ÷ ${info.pp.toLocaleString('id-ID')})\nPOI OSM ÷ kebutuhan SNI: ${rto.toFixed(3).replace(".",",")} (${Math.round(rto*100)}%)${rto<0.2?"\n⚠ dugaan kurang terpetakan (< 20%)":""}`:"\nRasio tidak dihitung (tidak diatur SNI)")+`\nPenduduk pendukung dari draf Tabel X (belum dicek ke SNI)`)}">${esc(lab)}${warn}</text>`;
     let yy=b.y+pad+lineH/2;
-    b.r.per.forEach(p=>{ const [cp,cn]=p.cells, col=p.u.g.color;
+    b.r.per.forEach(p=>{ const col=p.u.g.color;
       info.sni.forEach(k=>{ const rd=SNIDATA.sni[k].rad; if(!rd) return; const xr=x(radU(rd,p.u)); left+=`<line x1="${xr}" x2="${xr}" y1="${yy-5}" y2="${yy+5}" stroke="#111" stroke-width="1.8"/>`; });
-      if (cp&&cn) left+=`<line x1="${x(conv(cp.st.p50,p.u))}" x2="${x(conv(cn.st.p50,p.u))}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="2" opacity=".55"/>`;
+      left+=dumbbellLine(p.cells, c=>conv(c.st.p50,p.u), x, yy, col);
       const tt=(c)=>`${lab} — ${c.se.label}\nmedian ${unitM?Math.round(conv(c.st.p50,p.u)).toLocaleString('id-ID')+" m":fmt(c.st.p50)+" mnt"} (${S.jalur==="1"?"k=1":"k=5"})`+(unitM?`\n= ${fmt(c.st.p50)} mnt × ${fmt(uSpeed(p.u),2)} km/jam`:"")+`\nSNI: `+info.sni.map(k=>{const s=SNIDATA.sni[k]; return s.name+(s.rad? ` ${s.rad} m = ${fmt(60*s.rad/(1000*uSpeed(p.u)))} mnt`:"");}).join("; ")+(info.note?`\n(${info.note})`:"");
-      if (cp) left+=shapeSVG("circle",x(conv(cp.st.p50,p.u)),yy,3.8,col,p.u.hollow,tt(cp));
-      if (cn) left+=shapeSVG("square",x(conv(cn.st.p50,p.u)),yy,3.4,col,true,tt(cn));
-      info.sni.forEach(k=>{ const s=SNIDATA.sni[k]; table.push([lab,p.u.label,cp?+conv(cp.st.p50,p.u).toFixed(1):"",cn?+conv(cn.st.p50,p.u).toFixed(1):"",s.name,s.orde,s.rad??"",s.rad?+radU(s.rad,p.u).toFixed(1):""]); });
+      p.cells.forEach(c=>{ if (c) left+=wilMark(c, x(conv(c.st.p50,p.u)), yy, p.u, tt(c)); });
+      info.sni.forEach(k=>{ const s=SNIDATA.sni[k]; table.push([lab,p.u.label,...p.cells.map(c=>c?+conv(c.st.p50,p.u).toFixed(1):""),s.name,s.orde,s.rad??"",s.rad?+radU(s.rad,p.u).toFixed(1):""]); });
       yy+=lineH; });
     left+=`<circle cx="${LR}" cy="${yc}" r="3" fill="#555"/></g>`;
     info.sni.forEach(k=>{ if(rpos[k]==null) return; const s=SNIDATA.sni[k], y2=rpos[k], m=(LR+RX-8)/2;
@@ -788,10 +793,10 @@ function viewSNI(){
   const head={svg:hs,h:HH2};
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
   const lg=`<div class="legend">`+us.map(u=>`<span class="item"><svg width="16" height="14">${shapeSVG("circle",8,7,4.5,u.g.color,u.hollow)}</svg>${esc(u.label)} · ${fmt(uSpeed(u),2)} km/jam</span>`).join("")+
-   `<span class="sep"></span><span class="item"><svg width="16" height="14">${shapeSVG("circle",8,7,4.5,"#4B5F5D",false)}</svg>Pusat</span><span class="item"><svg width="16" height="14">${shapeSVG("square",8,7,4,"#4B5F5D",true)}</svg>Non-pusat</span><span class="item"><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#111" stroke-width="2"/></svg>Radius SNI (dikonversi dengan kecepatan kelompok di baris itu)</span>`+
+   `<span class="sep"></span>${wilLegend(ws)}<span class="item"><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#111" stroke-width="2"/></svg>Radius SNI (dikonversi dengan kecepatan kelompok di baris itu)</span>`+
    (!unitM?`<span class="item"><svg width="16" height="14"><line x1="8" y1="0" x2="8" y2="14" stroke="#B5442E" stroke-width="1.5" stroke-dasharray="4 2"/></svg>Garis patokan menit</span>`:"")+`</div>`+
    `<div class="legend"><b style="font-size:11.5px">Warna garis = orde SNI:</b>`+ORDE.map(o=>`<span class="item"><svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="${OC[o]}" stroke-width="3" ${o==="Tidak diatur"?'stroke-dasharray="4 3"':""}/></svg>${o}</span>`).join("")+`</div><div class="hint" style="margin-top:2px">⚠ = <b>dugaan kurang terpetakan di OSM</b>: jumlah POI OSM layanan ini kurang dari 20% jumlah yang dibutuhkan menurut SNI (kebutuhan = penduduk ${esc(S.dataset||"kota")} ÷ penduduk pendukung SNI). Menit layanan bertanda ⚠ bisa lebih lama dari kenyataan karena POI terdekat mungkin tidak tercatat, jadi baca sebagai batas atas. Penduduk ${esc(S.dataset||"kota")} = total WorldPop di parquet (${Math.round(jktPop()).toLocaleString('id-ID')} jiwa, usia 5+; balita 0–4 tidak ada di data). Angka penduduk pendukung masih dari draf Tabel X (belum dicek ke SNI). Arahkan kursor ke nama layanan untuk melihat rasionya.</div>`;
-  return {legend: lg+`<div class="hint">Kiri: sama dengan Versi 2. Median menit dari kolom ${S.jalur==="1"?"t1":"t5"} per kelompok (${S.bobot==="pop"?"dibobot penduduk kelompok":"per hex"}), pusat ↔ non-pusat, mengikuti filter panel kiri. ${unitM?"Mode meter: menit × kecepatan kelompok (L+P = rata-rata kecepatan L dan P).":"Radius SNI diubah ke menit dengan kecepatan kelompok di baris itu (t = 60·r / 1000·v)."} Kanan: sarana SNI per orde. Arahkan kursor ke nama layanan atau sarana SNI untuk menyorot pasangannya.</div>`, head:head.svg, body};
+  return {legend: lg+`<div class="hint">Kiri: sama dengan Versi 2. Median menit dari kolom ${S.jalur==="1"?"t1":"t5"} per kelompok (${S.bobot==="pop"?"dibobot penduduk kelompok":"per hex"}), per wilayah yang dicentang, mengikuti filter panel kiri. ${unitM?"Mode meter: menit × kecepatan kelompok (L+P = rata-rata kecepatan L dan P).":"Radius SNI diubah ke menit dengan kecepatan kelompok di baris itu (t = 60·r / 1000·v)."} Kanan: sarana SNI per orde. Arahkan kursor ke nama layanan atau sarana SNI untuk menyorot pasangannya.</div>`, head:head.svg, body};
 }
 
 // ---------------- render ----------------
