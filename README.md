@@ -2,7 +2,7 @@
 
 Eksplorasi waktu jalan kaki aktual ke fasilitas sehari-hari (POI) per kelompok usia dan jenis kelamin, pada grid heksagon H3 resolusi 10 (sekitar 0,015 km²), untuk kota-kota di Indonesia.
 
-**Aplikasi:** https://anugrahambia.github.io/x-min-city-indonesia/
+**Dashboard:** https://anugrahambia.github.io/x-min-city-indonesia/
 
 Kota yang tersedia saat ini: **Jakarta**. Kota lain menyusul.
 
