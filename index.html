@@ -11,58 +11,69 @@
   body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
   .layout{display:flex;min-height:100vh}
   .sidebar{width:300px;flex:0 0 300px;background:var(--raised);border-right:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;overflow-y:auto}
-  .brand h1{font-size:14.5px;margin:0} .brand p{font-size:11px;color:var(--soft);margin:2px 0 0;font-family:var(--mono)}
-  .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700;margin-bottom:6px}
-  .dropzone{border:1.5px dashed var(--line);border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;background:var(--paper);font-size:12px;color:var(--soft);line-height:1.5}
+  .brand h1{font-size:16.5px;margin:0} .brand p{font-size:12.5px;color:var(--soft);margin:2px 0 0;font-family:var(--mono)}
+  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700;margin-bottom:6px}
+  .dropzone{border:1.5px dashed var(--line);border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;background:var(--paper);font-size:14px;color:var(--soft);line-height:1.5}
   .dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--accent-soft)} .dropzone strong{color:var(--ink)}
   input[type=file]{display:none}
-  .fileinfo{font-size:11px;color:var(--soft);margin-top:6px;line-height:1.5}
+  .fileinfo{font-size:12.5px;color:var(--soft);margin-top:6px;line-height:1.5}
   .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
-  .seg button{flex:1;border:none;background:transparent;padding:7px 4px;font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer;border-right:1px solid var(--line);font-family:var(--sans)}
+  .seg button{flex:1;border:none;background:transparent;padding:7px 4px;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer;border-right:1px solid var(--line);font-family:var(--sans)}
   .seg button:last-child{border-right:none} .seg button.active{background:var(--accent);color:#fff}
   .checks{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--paper)}
-  .checks label{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 5px;border-radius:5px;cursor:pointer} .checks label:hover{background:#fff}
+  .checks label{display:flex;align-items:center;gap:6px;font-size:14.5px;padding:3px 5px;border-radius:5px;cursor:pointer} .checks label:hover{background:#fff}
   .checks input{accent-color:var(--accent)}
   .sw{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
-  select{font-family:var(--sans);font-size:12px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%;margin-bottom:5px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+  select{font-family:var(--sans);font-size:14px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%;margin-bottom:5px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;font-family:var(--sans)}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
-  .note{font-size:11px;color:var(--soft);line-height:1.55}
-  .main{flex:1;padding:22px 26px;min-width:0}
+  .note{font-size:12.5px;color:var(--soft);line-height:1.55}
+  .main{flex:1;padding:0 26px 22px;min-width:0}
+  .mainhead{position:sticky;top:0;z-index:30;background:var(--paper);padding-top:18px}
+  .panel-top{border-radius:14px 14px 0 0;border-bottom:none;padding-bottom:0;box-shadow:0 6px 8px -6px rgba(0,0,0,.18)}
+  .panel-bottom{border-radius:0 0 14px 14px;border-top:none;padding-top:4px}
   .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-  .tabs button{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--raised);font-size:12.5px;font-weight:600;color:var(--soft);cursor:pointer}
+  .tabs button{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--raised);font-size:14.5px;font-weight:600;color:var(--soft);cursor:pointer}
   .tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
   .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-  .meta{font-family:var(--mono);font-size:11.5px;color:var(--soft)}
-  .viewctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;margin-bottom:10px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .meta{font-family:var(--mono);font-size:13px;color:var(--soft)}
+  .viewctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;margin-bottom:10px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
   .viewctl select{width:auto;margin:0 0 0 4px} .viewctl label{display:flex;align-items:center;gap:4px}
   .panel{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .stick{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);margin:0 -16px;padding:4px 16px 0;box-shadow:0 3px 6px -4px rgba(0,0,0,.18)}
+  .stick{background:#fff;border-bottom:1px solid var(--line);margin:0 -16px;padding:4px 16px 0}
+  .lg-wrap{display:flex;gap:12px 30px;align-items:flex-start;flex-wrap:wrap;margin:2px 0 8px}
+  .lg-group{display:flex;flex-direction:column;gap:4px}
+  .lg-title{font-weight:700;color:var(--ink);font-size:13px}
+  .lg-sym{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:4px 18px;align-content:start}
+  .lg-sym .item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);max-width:300px;line-height:1.3}
+  .lg-sym .item svg,.lg-sym .item .sw{flex:none}
+  .lg-text{flex:1 1 420px;min-width:300px;max-height:112px;overflow-y:auto;padding-right:6px;border-left:2px solid var(--line);padding-left:12px} .lg-text .hint{margin:0 0 6px}
+  .lg-text::-webkit-scrollbar{width:6px} .lg-text::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
   .legend .sep{width:1px;height:14px;background:var(--line);margin:0 4px}
   #chart{margin-top:4px}
   .tabsep{width:1px;background:var(--line);margin:4px 6px}
-  .radar-grid{display:flex;flex-wrap:wrap;gap:16px} .radar-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
-  .radar-title{font-weight:700;font-size:13px;text-align:center} .radar-legend{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
-  .radar-legend .item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft)}
+  .radar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px} .radar-card svg{width:100%;max-width:720px;height:auto;display:block;margin:0 auto} .radar-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .radar-title{font-weight:700;font-size:15px;text-align:center} .radar-legend{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+  .radar-legend .item{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft)}
   .viewctl input[type=range]{accent-color:var(--accent)}
   .stick:empty{display:none}
   #chart .dim{opacity:.12}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 6px} .legend .item{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--soft)}
-  .hint{font-size:11.5px;color:var(--soft);margin:4px 0 10px;line-height:1.5} .hint.err{color:var(--danger)}
-  svg .tick{font-size:10.5px;fill:#4B5F5D} svg .axlab{font-size:12px;fill:#152A28} svg .rowlab{font-size:11.5px;font-weight:600} svg .mini{font-size:9.5px;font-weight:700} svg .cell{font-size:10px} svg .hdr{font-size:10.5px;font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 6px} .legend .item{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--soft)}
+  .hint{font-size:13px;color:var(--soft);margin:4px 0 10px;line-height:1.5} .hint.err{color:var(--danger)}
+  svg .tick{font-size:12px;fill:#4B5F5D} svg .axlab{font-size:14px;fill:#152A28} svg .rowlab{font-size:13px;font-weight:600} svg .mini{font-size:11px;font-weight:700} svg .cell{font-size:11.5px} svg .hdr{font-size:12px;font-weight:700}
   .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:420px;color:var(--soft);text-align:center}
-  .empty h3{margin:0;color:var(--ink);font-size:15px} .empty p{margin:0;font-size:12.5px;max-width:420px;line-height:1.6}
-  .status{position:fixed;top:14px;right:18px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;z-index:60;display:none}
-  .tip{position:fixed;pointer-events:none;background:rgba(21,42,40,.95);color:#fff;font-size:11.5px;padding:7px 10px;border-radius:6px;white-space:pre-line;z-index:70;display:none;max-width:380px;line-height:1.45}
-  .toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;padding:10px 15px;border-radius:8px;font-size:12.5px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:80}
+  .empty h3{margin:0;color:var(--ink);font-size:17px} .empty p{margin:0;font-size:14.5px;max-width:420px;line-height:1.6}
+  .status{position:fixed;top:14px;right:18px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;z-index:60;display:none}
+  .tip{position:fixed;pointer-events:none;background:rgba(21,42,40,.95);color:#fff;font-size:13px;padding:7px 10px;border-radius:6px;white-space:pre-line;z-index:70;display:none;max-width:380px;line-height:1.45}
+  .toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;padding:10px 15px;border-radius:8px;font-size:14.5px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:80}
   .toast.show{opacity:1;transform:none} .toast.err{background:var(--danger)}
-  table.data-table{border-collapse:collapse;font-size:11.5px;margin-top:10px}
+  table.data-table{border-collapse:collapse;font-size:13px;margin-top:10px}
   table.data-table th,table.data-table td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap}
   table.data-table th:first-child,table.data-table td:first-child,table.data-table td:nth-child(2),table.data-table td:nth-child(3){text-align:left;font-family:var(--sans)}
-  table.data-table thead th{font-family:var(--sans);font-size:10.5px;color:var(--soft);border-bottom:2px solid var(--ink);position:sticky;top:0;background:#fff}
+  table.data-table thead th{font-family:var(--sans);font-size:12px;color:var(--soft);border-bottom:2px solid var(--ink);position:sticky;top:0;background:#fff}
   th.sortable{cursor:pointer} th.sortable:hover{color:var(--accent)}
   .table-scroll{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
-  .search{font-family:var(--sans);font-size:12px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;width:320px;margin-bottom:8px}
+  .search{font-family:var(--sans);font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;width:320px;margin-bottom:8px}
   a{color:var(--accent)}
   @media (max-width:900px){ .layout{flex-direction:column} .sidebar{width:100%;flex:none;height:auto;position:relative} }
 </style>
@@ -89,6 +100,7 @@
     <div><div class="lbl">9. Bobot statistik</div><div class="seg" id="segBobot"><button data-val="pop">Penduduk kelompok</button><button data-val="hex">Per hex</button></div></div>
   </aside>
   <main class="main">
+    <div class="mainhead">
     <div class="tabs" id="tabs">
       <button data-view="v1" class="active">Versi 1 · Rentang ringkas</button>
       <button data-view="v2">Versi 2 · Pusat ↔ non-pusat</button>
@@ -104,9 +116,11 @@
     <div class="topbar"><div class="meta" id="meta"></div>
       <div style="display:flex;gap:6px"><button class="btn" id="btnSvg">Unduh gambar</button><button class="btn" id="btnCsv">Unduh CSV</button></div></div>
     <div class="viewctl" id="viewCtl"></div>
-    <div class="panel">
+    <div class="panel panel-top" id="headPanel" style="display:none"><div id="legendArea"></div><div class="stick" id="stickHead"></div></div>
+    </div>
+    <div class="panel" id="bodyPanel">
       <div class="empty" id="emptyState"><h3>Belum ada data</h3><p>Muat file parquet hasil penggabungan (indikator hex + penduduk WorldPop + kelurahan). Kolom yang dibutuhkan: <code>index, kelurahan, kecamatan, kota, kategori_pusat, tersambung, pop_*, t1_*, t5_*</code>.</p></div>
-      <div id="viewArea" style="display:none"><div id="legendArea"></div><div class="stick" id="stickHead"></div><div id="chart"></div></div>
+      <div id="viewArea" style="display:none"><div id="chart"></div></div>
     </div>
   </main>
 </div>
@@ -301,7 +315,7 @@ async function loadFile(file, nama){
   await ensureCols(names.filter(n=>n.startsWith("pop_")));
   buildAreaSelects();
   $("fileInfo").innerHTML = `<b>${esc(file.name)}</b><br>${S.n.toLocaleString('id-ID')} hex · ${names.length} kolom`;
-  $("emptyState").style.display="none"; $("viewArea").style.display="block";
+  $("emptyState").style.display="none"; $("viewArea").style.display="block"; $("headPanel").style.display="block"; $("bodyPanel").classList.add("panel-bottom");
   setStatus(""); render();
 }
 async function readColumns(list, raw){
@@ -404,9 +418,8 @@ const WSHAPE={"pusat":"circle","non-pusat":"square","lainnya":"diamond","semua":
 function tipOf(it, se, s){ return `${ENG.itemLabel(it)} — ${se.label}\nmedian ${fmt(s.p50)} mnt · P25–P75 ${fmt(s.p25)}–${fmt(s.p75)} · P10–P90 ${fmt(s.p10)}–${fmt(s.p90)}\nrerata ${fmt(s.mean)} · ${s.n.toLocaleString('id-ID')} hex`; }
 function axisLabel(){ return `Menit aktual (${S.jalur==="1"?"k=1, POI terdekat":"k=5, median 5 POI terdekat"})`; }
 // sticky header: axis with tick labels on top
-function headAxis(W, x, ticks, L, R, title, extra=""){
-  const H=46; let s=`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`;
-  s+=`<text x="${(L+R)/2}" y="14" text-anchor="middle" class="axlab">${esc(title)}</text>`;
+function headAxis(W, x, ticks, L, R, title, extra="", H=54){ let s=`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`;
+  s+=`<text x="${(L+R)/2}" y="16" text-anchor="middle" class="axlab">${esc(title)}</text>`;
   s+=`<line x1="${L}" x2="${R}" y1="${H-4}" y2="${H-4}" stroke="#152A28"/>`;
   for (const t of ticks){ const px=x(t); s+=`<line x1="${px}" x2="${px}" y1="${H-9}" y2="${H-4}" stroke="#152A28"/><text x="${px}" y="${H-12}" text-anchor="middle" class="tick">${t}</text>`; }
   s+=extra+`</svg>`; return {svg:s, h:H};
@@ -421,17 +434,17 @@ function autoMax(vals, cap=300){ let m=0; vals.forEach(v=>{ if(v>m) m=v; }); m=M
 function autoMaxQ(vals, q){ if(!vals.length) return 10; const a=[...vals].sort((x,y)=>x-y); const v=a[Math.min(a.length-1,Math.floor(q*(a.length-1)))]; return S.vmax==="auto" ? Math.max(10,Math.ceil(v/5)*5) : +S.vmax; }
 const SHORT={anak_5_9:"Anak 5–9",anak_10_14:"Anak 10–14",remaja:"Remaja",dewasa:"Dewasa",lansia_awal:"Lansia awal",lansia_akhir:"Lansia akhir"};
 function itemLabelSVG(L, y, it){ return `<text x="${L-10}" y="${y}" text-anchor="end" class="rowlab" fill="${ENG.katColor(ENG.itemKat(it))}">${esc(ENG.itemLabel(it))}</text>`; }
-function compose(W, head, body, bh){ return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${head.h+bh}" font-family="sans-serif"><style>.tick{font-size:10.5px;fill:#4B5F5D}.axlab{font-size:12px;fill:#152A28}.rowlab{font-size:11.5px;font-weight:600}.mini{font-size:9.5px}.cell{font-size:10px}.hdr{font-size:10.5px;font-weight:700}</style>${head.svg.replace(/^<svg[^>]*>|<\/svg>$/g,"")}<g transform="translate(0,${head.h})">${body.replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></svg>`; }
+function compose(W, head, body, bh){ return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${head.h+bh}" font-family="sans-serif"><style>.tick{font-size:12px;fill:#4B5F5D}.axlab{font-size:14px;fill:#152A28}.rowlab{font-size:13px;font-weight:600}.mini{font-size:11px}.cell{font-size:11.5px}.hdr{font-size:12px;font-weight:700}</style>${head.svg.replace(/^<svg[^>]*>|<\/svg>$/g,"")}<g transform="translate(0,${head.h})">${body.replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></svg>`; }
 function legendUnits(us, withWil, ws){
   let h=`<div class="legend">`+us.map(u=>`<span class="item"><svg width="16" height="14">${shapeSVG("circle",8,7,4.5,u.g.color,u.hollow)}</svg>${esc(u.label)}</span>`).join("");
   if (withWil) h+=`<span class="sep"></span>`+ws.map(w=>`<span class="item"><svg width="16" height="14">${shapeSVG(WSHAPE[w.key],8,7,4.5,"#4B5F5D",false)}</svg>${esc(w.label)}</span>`).join("");
   return h+`</div>`;
 }
-function dims(){ const W=Math.max(760,$("chart").clientWidth); return {W, L:230, R:W-80}; }
+function dims(){ const W=Math.max(760,$("chart").clientWidth); return {W, L:250, R:W-90}; }
 const labCol=(c)=> c==="#9ecae1" ? "#5a9bc4" : c;
-function itemLabelTop(y, it){ return `<text x="12" y="${y+14}" class="rowlab" fill="${ENG.katColor(ENG.itemKat(it))}">${esc(ENG.itemLabel(it))}</text>`; }
+function itemLabelTop(y, it){ return `<text x="12" y="${y+17}" class="rowlab" fill="${ENG.katColor(ENG.itemKat(it))}">${esc(ENG.itemLabel(it))}</text>`; }
 // label angka median (halo putih agar terbaca di atas garis/batang)
-function medLab(x, y, v, anchor){ return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor||"middle"}" font-size="8.5" fill="#152A28" stroke="#fff" stroke-width="2.4" stroke-opacity=".9" paint-order="stroke" pointer-events="none">${fmt(v)}</text>`; }
+function medLab(x, y, v, anchor){ return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor||"middle"}" font-size="10" fill="#152A28" stroke="#fff" stroke-width="2.4" stroke-opacity=".9" paint-order="stroke" pointer-events="none">${fmt(v)}</text>`; }
 // ---- Rata-rata penduduk: weighted mean menit, bobot = penduduk tiap kelompok usia × jenis kelamin di tiap hex (semua kelompok digabung),
 //      hex pusat + non-pusat; area mengikuti filter; selalu berbobot penduduk (tidak ikut pilihan bobot di panel kiri)
 const MEANCOL="#c51b7d";
@@ -449,20 +462,34 @@ function popMean(item){
   }
   const r = sw>0 ? {t:st/sw, m:sm/sw} : null; S.meanCache.set(key,r); return r;
 }
+// selisih median non-pusat − pusat per layanan: semua kelompok usia × jenis kelamin digabung (bobot = pilihan panel kiri)
+function npDiff(item){
+  const key=`D|${S.jalur}|${item}|${areaKey()}|${S.bobot}`;
+  if (S.meanCache.has(key)) return S.meanCache.get(key);
+  const med={};
+  for (const wk of ["pusat","non-pusat"]){ const mask=getMask(wk), H=ENG.newHist();
+    for (const g of ENG.GROUPS) for (const sx of ["L","P"]){
+      if (!S.avail[S.jalur]?.[g.key]?.[sx]?.has(item)) continue;
+      const v=S.cols.get(ENG.colName(S.jalur,g.key,sx,item)); if (!v) continue;
+      ENG.addToHist(H, v, S.bobot==="pop" ? S.cols.get(ENG.popName(g.key,sx)) : null, mask); }
+    med[wk] = H.w>0 ? ENG.quantile(H,.5) : null; }
+  const r = (med.pusat!=null && med["non-pusat"]!=null) ? {p:med.pusat, np:med["non-pusat"], d:med["non-pusat"]-med.pusat} : null;
+  S.meanCache.set(key,r); return r;
+}
 function meanTip(it, txt){ return `${ENG.itemLabel(it)}\nRata-rata penduduk (weighted mean): ${txt}\nbobot = penduduk semua kelompok usia & jenis kelamin, hex pusat + non-pusat`; }
 // garis vertikal rata-rata + label angka; px = posisi x, ly = baris label
 function meanMark(it, px, R, y0, y1, ly, txt){
   const right = px+40 < R;
   return `<line x1="${px}" x2="${px}" y1="${y0}" y2="${y1}" stroke="${MEANCOL}" stroke-width="1.6" stroke-dasharray="4 2.5" data-tip="${esc(meanTip(it,txt))}"/>`+
-    `<text x="${right?px+3:px-3}" y="${ly}" text-anchor="${right?"start":"end"}" font-size="9.5" font-weight="700" fill="${MEANCOL}" stroke="#fff" stroke-width="2.4" paint-order="stroke" data-tip="${esc(meanTip(it,txt))}">${txt}</text>`;
+    `<text x="${right?px+3:px-3}" y="${ly}" text-anchor="${right?"start":"end"}" font-size="11" font-weight="700" fill="${MEANCOL}" stroke="#fff" stroke-width="2.4" paint-order="stroke" data-tip="${esc(meanTip(it,txt))}">${txt}</text>`;
 }
-function meanLegend(){ return `<div class="legend"><span class="item"><svg width="14" height="14"><line x1="7" x2="7" y1="0" y2="14" stroke="${MEANCOL}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg>Rata-rata penduduk = <i>weighted mean</i> menit, berbobot penduduk: setiap hex × kelompok usia × jenis kelamin dibobot jumlah penduduk kelompok itu di hex itu, semua kelompok digabung, hex pusat + non-pusat, mengikuti filter area (selalu berbobot penduduk, apa pun pilihan bobot). Pembanding: nilai tiap kelompok bisa jauh dari rata-rata ini.</span></div>`; }
+function meanLegend(){ return `<div class="legend"><span class="item"><svg width="14" height="14"><line x1="7" x2="7" y1="0" y2="14" stroke="${MEANCOL}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg>Rata-rata penduduk (weighted mean)</span></div><div class="hint"><b>Rata-rata penduduk</b> = weighted mean menit, berbobot penduduk: setiap hex × kelompok usia × jenis kelamin dibobot jumlah penduduk kelompok itu di hex itu, semua kelompok digabung, hex pusat + non-pusat, mengikuti filter area (selalu berbobot penduduk, apa pun pilihan bobot). Pembanding: nilai tiap kelompok bisa jauh dari rata-rata ini.</div>`; }
 
 // ---------------- V1: rentang (tanpa baris kosong) ----------------
 function viewV1(){
   const us=units(), ws=wils(false), items=itemsActive();
   const rows=buildRows(us, ws, items);
-  const {W,L,R}=dims(); const lineH=15, pad=6, gapG=3, headH=18;
+  const {W,L,R}=dims(); const lineH=18, pad=6, gapG=3, headH=22;
   let vals=[]; rows.forEach(r=>{ r.per.forEach(p=>p.cells.forEach(c=>{ if(c) vals.push(c.st.p90); })); const m=popMean(r.it); if(m) vals.push(m.t); });
   const max=autoMax(vals); const X=makeX(max,L,R); const x=X.x;
   let y=0; const blocks=rows.map(r=>{ const nLines=r.per.reduce((a,p)=>a+p.cells.filter(Boolean).length,0); const h=headH+pad*2+nLines*lineH+(r.per.length-1)*gapG; const b={r,y,h}; y+=h; return b; });
@@ -479,7 +506,7 @@ function viewV1(){
       p.cells.forEach(c=>{ if(!c) return; const s=c.st;
         body+=`<line x1="${x(s.p10)}" x2="${x(s.p90)}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="1" opacity=".6"/>`;
         body+=`<line x1="${x(s.p25)}" x2="${x(s.p75)}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="4" opacity=".45" stroke-linecap="round"/>`;
-        marks+=shapeSVG(WSHAPE[c.se.w.key],x(s.p50),yy,3.4,col,p.u.hollow,tipOf(b.r.it,c.se,s))+medLab(x(s.p50),yy-5,s.p50);
+        marks+=shapeSVG(WSHAPE[c.se.w.key],x(s.p50),yy,3.4,col,p.u.hollow,tipOf(b.r.it,c.se,s))+medLab(x(s.p50),yy-6.5,s.p50);
         if (s.p90>max) body+=`<text x="${R+2}" y="${yy+3}" class="mini" fill="${col}">›</text>`;
         medMin=Math.min(medMin,s.p50); medMax=Math.max(medMax,s.p50);
         table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),c.se.label,s.n,s.p10,s.p25,s.p50,s.p75,s.p90,+s.mean.toFixed(2)]);
@@ -487,61 +514,60 @@ function viewV1(){
       yy+=gapG;
     });
     const m=popMean(b.r.it);
-    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-3,b.y+b.h-2,b.y+14,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (weighted mean)","","","","","","",+m.t.toFixed(2)]); }
+    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-3,b.y+b.h-2,b.y+17,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (weighted mean)","","","","","","",+m.t.toFixed(2)]); }
     body+=marks;
     body+=`<text x="${R+10}" y="${b.y+b.h/2+4}" class="tick">${fmt(medMin)}${medMax>medMin?"–"+fmt(medMax):""}</text>`;
   });
   body+=`</svg>`;
-  const head=headAxis(W,X.raw,X.ticks,L,R,axisLabel(),`<text x="${R+10}" y="${40}" class="tick">median</text>`);
+  const head=headAxis(W,X.raw,X.ticks,L,R,axisLabel(),`<text x="${R+10}" y="${48}" class="tick">median</text>`);
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
-  return {legend: legendUnits(us,true,ws)+meanLegend()+`<div class="hint">Satu garis = satu kelompok × wilayah. Titik = median (angka di atasnya = median, menit); batang tebal = P25–P75; garis tipis = P10–P90 (antar-hex${S.bobot==="pop"?", dibobot penduduk kelompok":""}). Garis putus magenta = rata-rata penduduk. Angka kanan = rentang median antar-seri.</div>`, head:head.svg, body};
+  return {legend: legendUnits(us,true,ws)+meanLegend()+`<div class="hint">Satu titik = median satu kelompok × wilayah (angka di atasnya, menit); batang tebal = P25–P75; garis tipis = P10–P90 (antar-hex${S.bobot==="pop"?", dibobot penduduk kelompok":""}). Garis putus magenta = rata-rata penduduk. Angka kanan = rentang median antar-titik dalam satu layanan.</div>`, head:head.svg, body};
 }
 
 // ---------------- V2: dumbbell pusat ↔ non-pusat ----------------
 // penanda wilayah untuk dumbbell (V2, SNI): pusat bulat penuh, wilayah lain bentuk kosong
-function wilMark(c, x, yy, u, tip){ const k=c.se.w.key; return shapeSVG(WSHAPE[k], x, yy, k==="pusat"?4:3.6, u.g.color, k==="pusat"?u.hollow:true, tip); }
-function wilLegend(ws){ return ws.map(w=>`<span class="item"><svg width="16" height="14">${shapeSVG(WSHAPE[w.key],8,7,4.3,"#4B5F5D",w.key!=="pusat")}</svg>${esc(w.label)}</span>`).join(""); }
+function wilMark(c, x, yy, u, tip){ const k=c.se.w.key; return shapeSVG(WSHAPE[k], x, yy, k==="pusat"?4.2:3.8, u.g.color, u.hollow, tip); }
+function wilLegend(ws){ return ws.map(w=>`<span class="item"><svg width="16" height="14">${shapeSVG(WSHAPE[w.key],8,7,4.3,"#4B5F5D",false)}</svg>${esc(w.label)}</span>`).join(""); }
 function dumbbellLine(cells, conv, x, yy, col){ const ms=cells.filter(Boolean).map(c=>conv(c)); if (ms.length<2) return "";
   return `<line x1="${x(Math.min(...ms))}" x2="${x(Math.max(...ms))}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="2.2" opacity=".55"/>`; }
 function viewV2(){
   const us=units(), ws=wils(false), items=itemsActive();
   const iP=ws.findIndex(w=>w.key==="pusat"), iN=ws.findIndex(w=>w.key==="non-pusat"), hasD=iP>=0&&iN>=0;
   const rows=buildRows(us, ws, items);
-  const {W,L,R}=dims(); const lineH=15, pad=6, headH=18;
+  const {W,L}=dims(), R=W-190; const lineH=18, pad=6, headH=22;
   let vals=[]; rows.forEach(r=>{ r.per.forEach(p=>p.cells.forEach(c=>{ if(c) vals.push(c.st.p50); })); const m=popMean(r.it); if(m) vals.push(m.t); });
   const max=autoMax(vals); const X=makeX(max,L,R); const x=X.x;
   let y=0; const blocks=rows.map(r=>{ const h=headH+pad*2+r.per.length*lineH; const b={r,y,h}; y+=h; return b; });
   const BH=y+6;
   let body=`<svg width="${W}" height="${BH}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">`+grid(X.raw,X.ticks,0,y);
-  const table=[["layanan","kategori","kelompok",...ws.map(w=>`median_${w.key.replace("-","")}`),...(hasD?["selisih_np_minus_p"]:[]),"rerata_penduduk"]];
+  const table=[["layanan","kategori","kelompok",...ws.map(w=>`median_${w.key.replace("-","")}`),...(hasD?["selisih_np_minus_p_kelompok"]:[]),"selisih_kawasan_np_minus_p_semua_kelompok","rerata_penduduk"]];
   blocks.forEach((b,bi)=>{
     if (bi%2===0) body+=`<rect x="0" y="${b.y}" width="${W}" height="${b.h}" fill="#F6F8F8"/>`;
     body+=itemLabelTop(b.y,b.r.it);
-    let yy=b.y+headH+pad+lineH/2+2; const diffs=[]; let marks="";
-    const m=popMean(b.r.it);
+    let yy=b.y+headH+pad+lineH/2+2; let marks="";
+    const m=popMean(b.r.it), nd=npDiff(b.r.it);
     b.r.per.forEach(p=>{
       const col=p.u.g.color, cp=hasD?p.cells[iP]:null, cn=hasD?p.cells[iN]:null;
       body+=`<text x="${L-8}" y="${yy+3}" text-anchor="end" class="mini" fill="${labCol(col)}">${esc(p.u.label)}</text>`;
       body+=dumbbellLine(p.cells, c=>c.st.p50, x, yy, col);
-      if (cp&&cn) diffs.push(cn.st.p50-cp.st.p50);
       const cs=p.cells.filter(Boolean).sort((a,c)=>a.st.p50-c.st.p50);
       cs.forEach((c,ci)=>{ const px=x(c.st.p50), v=c.st.p50; marks+=wilMark(c, px, yy, p.u, tipOf(b.r.it,c.se,c.st));
         if (ci===cs.length-1) marks+=medLab(px+7, yy+3, v, "start");
         else if (ci===0 && px-34>L) marks+=medLab(px-7, yy+3, v, "end");
-        else marks+=medLab(px, yy-5, v); });
-      table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),p.u.label,...p.cells.map(c=>c?c.st.p50:""),...(hasD?[(cp&&cn)?+(cn.st.p50-cp.st.p50).toFixed(1):""]:[]),m?+m.t.toFixed(2):""]);
+        else marks+=medLab(px, yy-6.5, v); });
+      table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),p.u.label,...p.cells.map(c=>c?c.st.p50:""),...(hasD?[(cp&&cn)?+(cn.st.p50-cp.st.p50).toFixed(1):""]:[]),nd?+nd.d.toFixed(1):"",m?+m.t.toFixed(2):""]);
       yy+=lineH;
     });
-    if (m) body+=meanMark(b.r.it,x(m.t),R,b.y+headH-3,b.y+b.h-2,b.y+14,fmt(m.t));
+    if (m) body+=meanMark(b.r.it,x(m.t),R,b.y+headH-3,b.y+b.h-2,b.y+17,fmt(m.t));
     body+=marks;
-    if (diffs.length){ const a=Math.min(...diffs), z=Math.max(...diffs); body+=`<text x="${R+10}" y="${b.y+b.h/2+4}" class="tick">${a>=0?"+":""}${fmt(a)}${z>a?" … "+(z>=0?"+":"")+fmt(z):""}</text>`; }
+    if (nd) body+=`<text x="${R+14}" y="${b.y+b.h/2+5}" class="rowlab" fill="#152A28" data-tip="${esc(`${ENG.itemLabel(b.r.it)}\nmedian non-pusat ${fmt(nd.np)} − median pusat ${fmt(nd.p)} = ${nd.d>=0?"+":"−"}${fmt(Math.abs(nd.d))} menit\nsemua kelompok usia & jenis kelamin digabung${S.bobot==="pop"?", dibobot penduduk kelompok":", per hex"}`)}">${nd.d>=0?"+":"−"}${fmt(Math.abs(nd.d))} menit</text>`;
   });
   body+=`</svg>`;
-  const head=headAxis(W,X.raw,X.ticks,L,R,`Median ${axisLabel().toLowerCase()}`,hasD?`<text x="${R+10}" y="${40}" class="tick">Δ np − p</text>`:"");
+  const head=headAxis(W,X.raw,X.ticks,L,R,`Median ${axisLabel().toLowerCase()}`,`<text x="${R+14}" class="hdr" fill="#152A28"><tspan x="${R+14}" y="17">Selisih kawasan</tspan><tspan x="${R+14}" y="32">nonpusat dibanding</tspan><tspan x="${R+14}" y="47">pusat</tspan></text>`, 58);
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
   const lg=`<div class="legend">`+us.map(u=>`<span class="item"><svg width="16" height="14">${shapeSVG("circle",8,7,4.5,u.g.color,u.hollow)}</svg>${esc(u.label)}</span>`).join("")+
     `<span class="sep"></span>${wilLegend(ws)}</div>`;
-  return {legend: lg+meanLegend()+`<div class="hint">Satu garis = satu kelompok: median tiap wilayah yang dicentang di panel kiri dihubungkan (pusat = bulat penuh, wilayah lain = bentuk kosong); angka di samping titik = median (menit). Garis panjang = beda antar-wilayah besar.${hasD?" Angka kanan = selisih median (non-pusat − pusat), rentang antar-kelompok.":" Selisih non-pusat − pusat hanya tampil bila keduanya dicentang."}</div>`, head:head.svg, body};
+  return {legend: lg+meanLegend()+`<div class="hint">Satu titik = median satu kelompok × wilayah (angka di sampingnya, menit); garis menghubungkan wilayah yang dicentang dalam satu kelompok, makin panjang = beda antar-wilayah makin besar. Kolom kanan <b>Selisih kawasan nonpusat dibanding pusat</b> = median non-pusat − median pusat untuk layanan itu, semua kelompok usia &amp; jenis kelamin digabung (${S.bobot==="pop"?"dibobot penduduk kelompok":"per hex"}); tidak berubah oleh centang kelompok atau wilayah. Positif = non-pusat lebih lama.</div>`, head:head.svg, body};
 }
 
 // ---------------- V3: ridgeline ----------------
@@ -563,18 +589,18 @@ const RSTYLE={"pusat":{fill:.32,dash:"",sw:1.2},"non-pusat":{fill:0,dash:"5 3",s
 function viewV3(){
   const us=units(), ws=wils(false), items=itemsActive();
   const rows=buildRows(us, ws, items);
-  const {W,L,R}=dims(); const spacing=15, peak=30, pad=6, headH=16;
+  const {W,L,R}=dims(); const spacing=18, peak=34, pad=6, headH=20;
   let vals=[]; rows.forEach(r=>r.per.forEach(p=>p.cells.forEach(c=>{ if(c) vals.push(c.st.p90*1.1); })));
   const max=autoMaxQ(vals,0.85); const X=makeX(max,L,R,false); const x=X.x;
   const step=Math.max(0.1, Math.round(max/240*10)/10);
   const hstep = S.binW!=="auto" ? +S.binW : (max<=20?0.5: max<=60?1: max<=120?2:5);
-  let y=0; const blocks=rows.map(r=>{ const b0={h:headH+pad+peak+(r.per.length-1)*spacing+pad+10}; const b={r,y,h:b0.h}; y+=b0.h; return b; });
+  let y=0; const blocks=rows.map(r=>{ const b0={h:headH+pad+peak+(r.per.length-1)*spacing+pad+13}; const b={r,y,h:b0.h}; y+=b0.h; return b; });
   const BH=y+6;
   let body=`<svg width="${W}" height="${BH}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">`+grid(X.raw,X.ticks,0,y);
   const table=[["layanan","kategori","seri","menit_puncak","median","p10","p90","rerata"]];
   blocks.forEach((b,bi)=>{
     if (bi%2===0) body+=`<rect x="0" y="${b.y}" width="${W}" height="${b.h}" fill="#F6F8F8"/>`;
-    body+=`<text x="12" y="${b.y+15}" class="rowlab" fill="${ENG.katColor(ENG.itemKat(b.r.it))}">${esc(ENG.itemLabel(b.r.it))}</text>`;
+    body+=`<text x="12" y="${b.y+17}" class="rowlab" fill="${ENG.katColor(ENG.itemKat(b.r.it))}">${esc(ENG.itemLabel(b.r.it))}</text>`;
     const dens=b.r.per.map(p=>p.cells.map(c=>c?(S.ridgeType==="batang"?histDens(c.H,max,hstep):density(c.H,max,step)):null));
     let itemMax=0; dens.forEach(a=>a.forEach(d=>{ if(d) for(const v of d) if(v>itemMax) itemMax=v; }));
     let labs="";
@@ -596,12 +622,12 @@ function viewV3(){
         body+=`<path d="${path}" fill="${st.fill?col:"none"}" fill-opacity="${st.fill}" stroke="${col}" stroke-width="${st.sw}" stroke-dasharray="${st.dash}" data-tip="${esc(tipOf(b.r.it,c.se,c.st)+`\npuncak ≈ ${fmt(pk)} mnt`)}"/>`;
         body+=`<line x1="${x(c.st.p50)}" x2="${x(c.st.p50)}" y1="${base}" y2="${base+4}" stroke="${col}" stroke-width="2"/>`;
         const mx=x(c.st.p50), up=placed.some(q=>Math.abs(q-mx)<26); placed.push(mx);
-        labs+=medLab(mx, up?base-3:base+12, c.st.p50);
+        labs+=medLab(mx, up?base-3:base+14, c.st.p50);
         table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),c.se.label,+pk.toFixed(1),c.st.p50,c.st.p10,c.st.p90,+c.st.mean.toFixed(2)]);
       });
     });
     const m=popMean(b.r.it);
-    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-2,b.y+b.h-2,b.y+13,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (weighted mean)","","","","",+m.t.toFixed(2)]); }
+    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-2,b.y+b.h-2,b.y+17,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (weighted mean)","","","","",+m.t.toFixed(2)]); }
     body+=labs;
   });
   body+=`</svg>`;
@@ -621,12 +647,12 @@ function viewV4(){
   const rows=buildRows(us, ws, items);
   const cols=[]; us.forEach(u=>ws.forEach((w,wi)=>{ const has=rows.some(r=>{ const p=r.per.find(p=>p.u===u); return p&&p.cells[wi]; }); if(has) cols.push({u,w,wi}); }));
   const MC=1; // kolom 0 = rata-rata penduduk
-  const {W:Wc}=dims(); const L=230, cw=Math.max(40,Math.min(72,Math.floor((Wc-L-20)/Math.max(1,cols.length+MC)))), ch=20; const W=Math.max(Wc, L+(cols.length+MC)*cw+20);
+  const {W:Wc}=dims(); const L=250, cw=Math.max(48,Math.min(84,Math.floor((Wc-L-20)/Math.max(1,cols.length+MC)))), ch=24; const W=Math.max(Wc, L+(cols.length+MC)*cw+20);
   let vals=[]; rows.forEach(r=>{ r.per.forEach(p=>p.cells.forEach(c=>{ if(c) vals.push(c.st.p50); })); const m=popMean(r.it); if(m) vals.push(m.t); });
   const max=autoMaxQ(vals,0.9); const log=S.scale==="log";
   const tc=(v)=> log ? Math.log(Math.max(v,0.5)/0.5)/Math.log(max/0.5) : v/max;
   // head: group spans + wilayah row + colour bar
-  const HH=64; let hs=`<svg width="${W}" height="${HH}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect width="${W}" height="${HH}" fill="#fff"/>`;
+  const HH=74; let hs=`<svg width="${W}" height="${HH}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect width="${W}" height="${HH}" fill="#fff"/>`;
   let i=0; while(i<cols.length){ let j=i; while(j+1<cols.length && cols[j+1].u===cols[i].u) j++;
     const x0=L+(i+MC)*cw, x1=L+(j+1+MC)*cw; hs+=`<text x="${(x0+x1)/2}" y="${HH-26}" text-anchor="middle" class="hdr" fill="${cols[i].u.g.color==="#9ecae1"?"#4f8fb8":cols[i].u.g.color}">${esc(SHORT[cols[i].u.g.key]+(S.gender==="gab"?"":" "+cols[i].u.sx[0]))}</text><line x1="${x0+3}" x2="${x1-3}" y1="${HH-21}" y2="${HH-21}" stroke="#152A28"/>`; i=j+1; }
   hs+=`<text x="${L+cw/2}" y="${HH-26}" text-anchor="middle" class="hdr" fill="${MEANCOL}">Rerata</text><line x1="${L+3}" x2="${L+cw-3}" y1="${HH-21}" y2="${HH-21}" stroke="${MEANCOL}"/><text x="${L+cw/2}" y="${HH-8}" text-anchor="middle" class="tick">penduduk</text>`;
@@ -669,7 +695,7 @@ function viewTimeline(){
   if (S.tlSort==="cepat") rows.sort((a,b)=>a.mid-b.mid); else if (S.tlSort==="lambat") rows.sort((a,b)=>b.mid-a.mid);
   const mpts=items.map(it=>{ const m=popMean(it); return m ? {it, v:m.t} : null; }).filter(Boolean);
   if (mpts.length) rows.unshift({isMean:true, se:{label:"Rata-rata penduduk (weighted mean)", g:{color:MEANCOL}}, pts:mpts, max:Math.max(...mpts.map(p=>p.v))});
-  const {W}=dims(); const L=230, R=W-50, rowH= S.level===2 ? 50 : 38;
+  const {W}=dims(); const L=250, R=W-50, rowH= S.level===2 ? 58 : 44;
   let max=0; rows.forEach(r=>{ if(r.max>max) max=r.max; }); max = S.vmax==="auto" ? Math.min(Math.ceil(max/5)*5+5,300) : +S.vmax;
   const X=makeX(max,L,R); const x=X.x;
   const BH=rows.length*rowH+6;
@@ -728,16 +754,15 @@ function viewKurva(){
 
 // ---------------- V7: radar ----------------
 function radarSVG(segs, max, title){
-  const KATS=ENG.KAT.map(k=>k.key), n=KATS.length, cx=240, cy=180, Rr=110, Wv=480, Hv=355;
+  const KATS=ENG.KAT.map(k=>k.key), n=KATS.length, cx=330, cy=250, Rr=180, Wv=660, Hv=500;
   const ang=(i)=> Math.PI*2*i/n - Math.PI/2; const pt=(i,r)=>[cx+r*Math.cos(ang(i)), cy+r*Math.sin(ang(i))];
   const rad=(m)=> Math.min(m,max)/max*Rr;
   const rings=[5,10,15,20,30,45,60,90,120,180,300].filter(t=>t<max).concat([max]);
-  const RING_RGB=["0,104,55","75,175,92","183,224,117","217,190,40","253,190,110","233,87,57","165,0,38"];
   let s=`<svg viewBox="0 0 ${Wv} ${Hv}" width="${Wv}" height="${Hv}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">`;
-  for (let i=rings.length-1;i>=0;i--){ const c=RING_RGB[Math.min(i,RING_RGB.length-1)]; s+=`<circle cx="${cx}" cy="${cy}" r="${rad(rings[i]).toFixed(1)}" fill="rgba(${c},0.15)" stroke="#fff"/>`; }
+  rings.forEach((t,i)=>{ s+=`<circle cx="${cx}" cy="${cy}" r="${rad(t).toFixed(1)}" fill="${i===rings.length-1?"#fff":"none"}" stroke="#c3cdcb" stroke-width="${i===rings.length-1?1.3:1}"/>`; });
   rings.forEach(t=>{ s+=`<text x="${cx+3}" y="${(cy-rad(t)+10).toFixed(1)}" class="mini" fill="#4B5F5D">${t===max&&S.vmax==="auto"?"≥"+t:t}</text>`; });
   KATS.forEach((k,i)=>{ const [ox,oy]=pt(i,Rr), [lx,ly]=pt(i,Rr+22); const c=Math.cos(ang(i)); const anc=c>0.3?"start":c<-0.3?"end":"middle";
-    s+=`<line x1="${cx}" y1="${cy}" x2="${ox.toFixed(1)}" y2="${oy.toFixed(1)}" stroke="#fff" stroke-width="1.2"/>`;
+    s+=`<line x1="${cx}" y1="${cy}" x2="${ox.toFixed(1)}" y2="${oy.toFixed(1)}" stroke="#c3cdcb" stroke-width="1"/>`;
     const lab=ENG.KAT[i].label; const words=lab.split(" ");
     if (lab.length>12 && words.length>1){ const h=Math.ceil(words.length/2); s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" class="hdr" fill="${ENG.KAT[i].color}"><tspan x="${lx.toFixed(1)}" dy="-0.45em">${esc(words.slice(0,h).join(" "))}</tspan><tspan x="${lx.toFixed(1)}" dy="1.1em">${esc(words.slice(h).join(" "))}</tspan></text>`; }
     else s+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anc}" class="hdr" fill="${ENG.KAT[i].color}">${esc(lab)}</text>`; });
@@ -773,7 +798,7 @@ function viewRadar(){
     html+=`<div class="radar-card"><div class="radar-title">${esc(c.title)}</div>${sv}<div class="radar-legend">${c.segs.map(sg=>`<span class="item"><svg width="26" height="12"><line x1="1" x2="25" y1="6" y2="6" stroke="${sg.color}" stroke-width="2" stroke-dasharray="${sg.dash}"/></svg>${esc(sg.label)}</span>`).join("")}</div></div>`; });
   html+=`</div>`;
   S.lastSvg=svgs[0]||null;
-  return {legend:meanLegend()+`<div class="hint">Poligon putus magenta = rata-rata penduduk (weighted mean menit, bukan P${S.target}). Satu sumbu = satu kategori (7 kategori, level kategori). Jarak titik dari pusat = menit eksak saat ${S.target}% penduduk kelompok terlayani: makin dekat pusat = makin cepat. Cincin = 5, 10, 15, 20, 30 … menit (hijau → merah). Kategori yang tidak berlaku untuk kelompok itu (mis. Kantor untuk anak) dilewati, bukan digambar di pusat. ${charts.length>1?"Tombol Unduh gambar mengambil radar pertama.":""}</div>`, head:"", body:html};
+  return {legend:meanLegend()+`<div class="hint">Poligon putus magenta = rata-rata penduduk (weighted mean menit, bukan P${S.target}). Satu sumbu = satu kategori (7 kategori, level kategori). Jarak titik dari pusat = menit eksak saat ${S.target}% penduduk kelompok terlayani: makin dekat pusat = makin cepat. Cincin abu = 5, 10, 15, 20, 30 … menit. Kategori yang tidak berlaku untuk kelompok itu (mis. Kantor untuk anak) dilewati, bukan digambar di pusat. ${charts.length>1?"Tombol Unduh gambar mengambil radar pertama.":""}</div>`, head:"", body:html};
 }
 
 const SNIDATA={"items": {"Masjid": {"sni": ["musholla", "masjidw"], "note": "OSM menggabungkan musholla dan masjid", "n": 4699, "ratio": 0.11, "pp": 250.0}, "Halte Bus": {"sni": ["nd"], "note": "", "n": 3799, "ratio": null, "pp": null}, "Tempat Olahraga": {"sni": ["olahKel", "olahKec"], "note": "", "n": 3528, "ratio": 9.882, "pp": 30000.0}, "TK/PAUD": {"sni": ["tk"], "note": "", "n": 2019, "ratio": 0.236, "pp": 1250.0}, "Resto": {"sni": ["nd"], "note": "", "n": 3037, "ratio": null, "pp": null}, "SD/Sederajat": {"sni": ["sd"], "note": "", "n": 1569, "ratio": 0.235, "pp": 1600.0}, "Minimarket": {"sni": ["pertokoan"], "note": "", "n": 1306, "ratio": 0.732, "pp": 6000.0}, "Klinik": {"sni": ["balaipeng", "dokter", "bkia"], "note": "OSM menggabungkan klinik, dokter, bidan", "n": 925, "ratio": 0.216, "pp": 2500.0}, "SMA/SMK/Sederajat": {"sni": ["smu"], "note": "", "n": 779, "ratio": 0.349, "pp": 4800.0}, "Taman": {"sni": ["tamanRT", "tamanRW"], "note": "", "n": 1009, "ratio": 0.024, "pp": 250.0}, "SMP/Sederajat": {"sni": ["sltp"], "note": "", "n": 654, "ratio": 0.293, "pp": 4800.0}, "Gereja": {"sni": ["lain"], "note": "", "n": 685, "ratio": null, "pp": null}, "Puskesmas": {"sni": ["pustu", "puskesmas"], "note": "OSM menggabungkan puskesmas dan pustu", "n": 358, "ratio": 4.022, "pp": 120000.0}, "Layanan dan Jasa Lainnya": {"sni": ["nd"], "note": "", "n": 627, "ratio": null, "pp": null}, "Posyandu": {"sni": ["posyandu"], "note": "", "n": 598, "ratio": 0.07, "pp": 1250.0}, "Kantor Kelurahan": {"sni": ["kantorKel"], "note": "", "n": 262, "ratio": 0.734, "pp": 30000.0}, "Warung/Toko": {"sni": ["warung"], "note": "", "n": 475, "ratio": 0.011, "pp": 250.0}, "Pasar": {"sni": ["pasarL"], "note": "", "n": 253, "ratio": 0.709, "pp": 30000.0}, "Toko Lainnya": {"sni": ["nd"], "note": "", "n": 384, "ratio": null, "pp": null}, "Apotek/Farmasi": {"sni": ["apotik"], "note": "", "n": 304, "ratio": 0.852, "pp": 30000.0}, "Rumah Sakit": {"sni": ["nd"], "note": "", "n": 356, "ratio": null, "pp": null}, "Perguruan Tinggi": {"sni": ["nd"], "note": "", "n": 231, "ratio": null, "pp": null}, "Balai Warga / Pusat Komunitas": {"sni": ["balaiw"], "note": "", "n": 306, "ratio": 0.071, "pp": 2500.0}, "Supermarket": {"sni": ["pasarL"], "note": "pendekatan: dipasangkan ke pusat pertokoan kelurahan", "n": 215, "ratio": 0.602, "pp": 30000.0}, "Emergency": {"sni": ["damkarKel", "damkarKec"], "note": "OSM fire_station; SNI mengatur pos pemadam kebakaran (Tabel 6)", "n": 169, "ratio": null, "pp": null}, "Kantor RW": {"sni": ["balaipert"], "note": "pendekatan: SNI tidak menyebut kantor RW, dipasangkan ke balai pertemuan RW", "n": 211, "ratio": 0.049, "pp": 2500.0}, "Stasiun KA": {"sni": ["nd"], "note": "", "n": 80, "ratio": null, "pp": null}, "Tempat Ibadah Lain": {"sni": ["lain"], "note": "", "n": 214, "ratio": null, "pp": null}, "Kantor Kecamatan": {"sni": ["kantorKec"], "note": "", "n": 43, "ratio": 0.483, "pp": 120000.0}, "Perpustakaan / Taman Baca": {"sni": ["tbaca"], "note": "", "n": 57, "ratio": 0.013, "pp": 2500.0}, "Situs Bersejarah & Budaya": {"sni": ["nd"], "note": "", "n": 94, "ratio": null, "pp": null}, "Terminal Bus": {"sni": ["nd"], "note": "", "n": 68, "ratio": null, "pp": null}}, "sni": {"warung": {"name": "Toko / warung", "orde": "RT", "pp": 250, "rad": 300, "tab": "T14"}, "musholla": {"name": "Musholla / langgar", "orde": "RT", "pp": 250, "rad": 100, "tab": "T13"}, "tamanRT": {"name": "Taman / tempat main RT", "orde": "RT", "pp": 250, "rad": 100, "tab": "T16"}, "posyandu": {"name": "Posyandu", "orde": "RT–RW", "pp": 1250, "rad": 500, "tab": "T12"}, "tk": {"name": "Taman kanak-kanak", "orde": "RW", "pp": 1250, "rad": 500, "tab": "T8"}, "sd": {"name": "Sekolah dasar", "orde": "RW", "pp": 1600, "rad": 1000, "tab": "T8"}, "masjidw": {"name": "Mesjid warga", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T13"}, "tamanRW": {"name": "Taman / tempat main RW", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T16"}, "balaipeng": {"name": "Balai pengobatan warga", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T12"}, "tbaca": {"name": "Taman bacaan", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T8"}, "balaiw": {"name": "Balai warga / pertemuan", "orde": "RW", "pp": 2500, "rad": 100, "tab": "T15"}, "balaipert": {"name": "Balai pertemuan (RW)", "orde": "RW", "pp": 2500, "rad": null, "tab": "T6"}, "dokter": {"name": "Tempat praktek dokter", "orde": "RW–Kelurahan", "pp": 5000, "rad": 1500, "tab": "T12"}, "pertokoan": {"name": "Pertokoan", "orde": "RW–Kelurahan", "pp": 6000, "rad": 2000, "tab": "T14"}, "sltp": {"name": "SLTP", "orde": "Kelurahan", "pp": 4800, "rad": 1000, "tab": "T8"}, "smu": {"name": "SMU", "orde": "Kelurahan", "pp": 4800, "rad": 3000, "tab": "T8"}, "pustu": {"name": "Puskesmas pembantu", "orde": "Kelurahan", "pp": 30000, "rad": 1500, "tab": "T12"}, "apotik": {"name": "Apotik / rumah obat", "orde": "Kelurahan", "pp": 30000, "rad": 1500, "tab": "T12"}, "bkia": {"name": "BKIA / klinik bersalin", "orde": "Kelurahan", "pp": 30000, "rad": 4000, "tab": "T12"}, "pasarL": {"name": "Pusat pertokoan & pasar lingkungan", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T14"}, "olahKel": {"name": "Taman & lapangan olahraga (kel.)", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T16"}, "kantorKel": {"name": "Kantor kelurahan", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T6"}, "damkarKel": {"name": "Pos pemadam kebakaran (kel.)", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T6"}, "puskesmas": {"name": "Puskesmas & balai pengobatan", "orde": "Kecamatan", "pp": 120000, "rad": 3000, "tab": "T12"}, "olahKec": {"name": "Taman & lapangan olahraga (kec.)", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T16"}, "kantorKec": {"name": "Kantor kecamatan", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T6"}, "damkarKec": {"name": "Pos pemadam kebakaran (kec.)", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T6"}, "lain": {"name": "Ibadah agama lain (tidak ditetapkan)", "orde": "Tidak diatur", "pp": null, "rad": null, "tab": "T13"}, "nd": {"name": "Tidak ada di SNI 03-1733-2004", "orde": "Tidak diatur", "pp": null, "rad": null, "tab": ""}}};
@@ -788,7 +813,7 @@ function viewSNI(){
   const us=units(), ws=wils(false);
   const items=ENG.itemsForLevel(1).filter(it=> S.kats.has(ENG.itemKat(it)));
   const rows=buildRows(us, ws, items);
-  const {W}=dims(); const L=230, SX=L, SW=Math.round((W-L)*0.42), SR=SX+SW, LR=SR+24, RX=Math.round(SR+(W-SR)*0.42), RW=W-RX-10;
+  const {W}=dims(); const L=250, SX=L, SW=Math.round((W-L)*0.42), SR=SX+SW, LR=SR+24, RX=Math.round(SR+(W-SR)*0.42), RW=W-RX-10;
   const unitM = S.sniUnit==="m";
   const conv=(min,u)=> unitM ? min*uSpeed(u)*1000/60 : min;          // menit -> satuan tampil
   const radU=(r,u)=> unitM ? r : 60*r/(1000*uSpeed(u));              // radius SNI (m) -> satuan tampil
@@ -801,10 +826,10 @@ function viewSNI(){
   const xs = log ? logScale(lo,max,SX,SR) : linScale(0,max,SX,SR); const x=(v)=>xs(Math.max(log?lo:0,Math.min(v,max)));
   const ticks = unitM ? (log?[100,250,500,1000,2000,5000,10000]:niceTicks(max)).filter(t=>t<=max) : (log?[1,2,5,10,20,30,60,120,240]:niceTicks(max)).filter(t=>t<=max);
   const tlab=(t)=> unitM ? (t>=1000? (t/1000)+" km" : t+" m") : String(t);
-  const lineH=11, pad=7, topH=11;
+  const lineH=14, pad=7, topH=14;
   let y=0; const blocks=rows.map(r=>{ const h=topH+pad*2+r.per.length*lineH; const b={r,y,h}; y+=h; return b; }); const hL=y;
   const used=new Set(); rows.forEach(r=>(SNIDATA.items[ENG.itemLabel(r.it)]?.sni||[]).forEach(k=>used.add(k)));
-  const rpos={}, R=[]; let yr=4; const RH=19, HH=28;
+  const rpos={}, R=[]; let yr=4; const RH=23, HH=33;
   for (const o of ORDE){ const ks=Object.keys(SNIDATA.sni).filter(k=>SNIDATA.sni[k].orde===o&&used.has(k)).sort((a,b)=>(SNIDATA.sni[a].pp||0)-(SNIDATA.sni[b].pp||0)); if(!ks.length) continue;
     R.push({h:1,o,y:yr}); yr+=HH; ks.forEach(k=>{ rpos[k]=yr+RH/2; R.push({k,y:yr}); yr+=RH; }); yr+=8; }
   const BH=Math.max(hL,yr)+8;
@@ -820,7 +845,7 @@ function viewSNI(){
     if (bi%2===0) left+=`<rect x="0" y="${b.y}" width="${LR}" height="${b.h}" fill="#F6F8F8"/>`; else left+=`<rect x="0" y="${b.y}" width="${LR}" height="${b.h}" fill="transparent"/>`;
     left+=`<text x="${L-10}" y="${yc+4}" text-anchor="end" class="rowlab" fill="${ENG.katColor(ENG.itemKat(b.r.it))}" data-tip="${esc(`${lab}\nJumlah POI OSM: ${info.n!=null?info.n.toLocaleString('id-ID'):"–"}`+(rto!=null?`\nKebutuhan SNI: ${Math.round(jktPop()/info.pp).toLocaleString('id-ID')} (= ${Math.round(jktPop()).toLocaleString('id-ID')} jiwa ÷ ${info.pp.toLocaleString('id-ID')})\nPOI OSM ÷ kebutuhan SNI: ${rto.toFixed(3).replace(".",",")} (${Math.round(rto*100)}%)${rto<0.2?"\n⚠ dugaan kurang terpetakan (< 20%)":""}`:"\nRasio tidak dihitung (tidak diatur SNI)")+`\nPenduduk pendukung dari draf Tabel X (belum dicek ke SNI)`)}">${esc(lab)}${warn}</text>`;
     let yy=b.y+topH+pad+lineH/2; const mv=mval(b.r.it), mtxt=mv==null?"":(unitM?Math.round(mv).toLocaleString('id-ID')+" m":fmt(mv));
-    if (mv!=null) left+=meanMark(b.r.it,x(mv),SR,b.y+3,b.y+b.h-2,b.y+11,mtxt);
+    if (mv!=null) left+=meanMark(b.r.it,x(mv),SR,b.y+3,b.y+b.h-2,b.y+13,mtxt);
     b.r.per.forEach(p=>{ const col=p.u.g.color;
       info.sni.forEach(k=>{ const rd=SNIDATA.sni[k].rad; if(!rd) return; const xr=x(radU(rd,p.u)); left+=`<line x1="${xr}" x2="${xr}" y1="${yy-5}" y2="${yy+5}" stroke="#111" stroke-width="1.8"/>`; });
       left+=dumbbellLine(p.cells, c=>conv(c.st.p50,p.u), x, yy, col);
@@ -833,17 +858,17 @@ function viewSNI(){
       links+=`<path class="lk" data-i="${esc(lab)}" data-k="${k}" d="M${LR},${yc} C${m},${yc} ${m},${y2} ${RX-8},${y2}" fill="none" stroke="${OC[s.orde]}" stroke-width="2" stroke-opacity=".8" ${s.orde==="Tidak diatur"?'stroke-dasharray="4 3"':""}/>`; });
   });
   let right="";
-  R.forEach(r=>{ if(r.h){ right+=`<rect x="${RX-4}" y="${r.y+3}" width="${RW}" height="${HH-7}" rx="5" fill="#eef1ee"/><rect x="${RX-4}" y="${r.y+3}" width="6" height="${HH-7}" fill="${OC[r.o]}"/><text x="${RX+8}" y="${r.y+19}" class="rowlab" fill="#152A28">${r.o==="Tidak diatur"?"Tidak diatur / tidak ditetapkan":"Orde "+r.o}</text>`; return; }
+  R.forEach(r=>{ if(r.h){ right+=`<rect x="${RX-4}" y="${r.y+3}" width="${RW}" height="${HH-7}" rx="5" fill="#eef1ee"/><rect x="${RX-4}" y="${r.y+3}" width="6" height="${HH-7}" fill="${OC[r.o]}"/><text x="${RX+8}" y="${r.y+21}" class="rowlab" fill="#152A28">${r.o==="Tidak diatur"?"Tidak diatur / tidak ditetapkan":"Orde "+r.o}</text>`; return; }
     const s=SNIDATA.sni[r.k], yc=r.y+RH/2;
     const radTxt = s.rad ? (unitM ? s.rad.toLocaleString('id-ID')+" m" : us.length===1 ? fmt(60*s.rad/(1000*uSpeed(us[0])))+" mnt" : s.rad.toLocaleString('id-ID')+" m") : "radius –";
-    right+=`<g class="si" data-k="${r.k}" data-tip="${esc(`${s.name}\nOrde: ${s.orde}\nPenduduk pendukung: ${s.pp?s.pp.toLocaleString('id-ID')+" jiwa":"–"}\nRadius: ${s.rad?s.rad.toLocaleString('id-ID')+" m":"tidak disebut"}`+(s.rad?"\n"+us.map(u=>`${u.label}: ${fmt(60*s.rad/(1000*uSpeed(u)))} mnt`).join("\n"):"")+(s.tab?`\nSNI 03-1733-2004, Tabel ${s.tab.slice(1)}`:""))}"><rect x="${RX-4}" y="${r.y}" width="${RW}" height="${RH}" fill="transparent"/><circle cx="${RX-8}" cy="${yc}" r="3" fill="#555"/><text x="${RX+8}" y="${yc+4}" font-size="11.5">${esc(s.name)}</text>`;
+    right+=`<g class="si" data-k="${r.k}" data-tip="${esc(`${s.name}\nOrde: ${s.orde}\nPenduduk pendukung: ${s.pp?s.pp.toLocaleString('id-ID')+" jiwa":"–"}\nRadius: ${s.rad?s.rad.toLocaleString('id-ID')+" m":"tidak disebut"}`+(s.rad?"\n"+us.map(u=>`${u.label}: ${fmt(60*s.rad/(1000*uSpeed(u)))} mnt`).join("\n"):"")+(s.tab?`\nSNI 03-1733-2004, Tabel ${s.tab.slice(1)}`:""))}"><rect x="${RX-4}" y="${r.y}" width="${RW}" height="${RH}" fill="transparent"/><circle cx="${RX-8}" cy="${yc}" r="3" fill="#555"/><text x="${RX+8}" y="${yc+4}" font-size="13">${esc(s.name)}</text>`;
     if (s.pp) right+=`<text x="${RX+RW-10}" y="${yc+4}" text-anchor="end" class="tick">${s.pp.toLocaleString('id-ID')} jiwa · ${radTxt}</text>`;
     right+=`</g>`; });
   body+=`<g>${links}</g>${left}${right}</svg>`;
   // head
-  const HH2=48; let hs=`<svg width="${W}" height="${HH2}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect width="${W}" height="${HH2}" fill="#fff"/>`;
-  hs+=`<text x="${(SX+SR)/2}" y="13" text-anchor="middle" class="axlab">Median ${unitM?"jarak (m) = menit × kecepatan kelompok":"menit aktual"} (${S.jalur==="1"?"k=1":"k=5"})${log?", skala log":""}</text>`;
-  hs+=`<text x="${RX}" y="13" class="axlab" font-weight="700">Orde SNI 03-1733-2004</text><text x="${RX+RW-10}" y="13" text-anchor="end" class="tick">penduduk pendukung · radius${us.length===1&&!unitM?" (menit "+esc(us[0].label)+")":""}</text>`;
+  const HH2=58; let hs=`<svg width="${W}" height="${HH2}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect width="${W}" height="${HH2}" fill="#fff"/>`;
+  hs+=`<text x="${(SX+SR)/2}" y="16" text-anchor="middle" class="axlab">Median ${unitM?"jarak (m) = menit × kecepatan kelompok":"menit aktual"} (${S.jalur==="1"?"k=1":"k=5"})${log?", skala log":""}</text>`;
+  hs+=`<text x="${RX}" y="16" class="axlab" font-weight="700">Orde SNI 03-1733-2004</text><text x="${RX}" y="34" class="tick">penduduk pendukung · radius${us.length===1&&!unitM?" (menit "+esc(us[0].label)+")":""}</text>`;
   hs+=`<line x1="${SX}" x2="${SR}" y1="${HH2-4}" y2="${HH2-4}" stroke="#152A28"/>`;
   ticks.forEach(t=>{ hs+=`<line x1="${x(t)}" x2="${x(t)}" y1="${HH2-9}" y2="${HH2-4}" stroke="#152A28"/><text x="${x(t)}" y="${HH2-12}" text-anchor="middle" class="tick">${tlab(t)}</text>`; });
   if (!unitM) (S.patok||[]).filter(m=>m<=max).forEach(m=> hs+=`<text x="${x(m)}" y="${HH2-24}" text-anchor="middle" class="mini" fill="#B5442E">${String(m).replace(".",",")}′</text>`);
@@ -853,8 +878,22 @@ function viewSNI(){
   const lg=`<div class="legend">`+us.map(u=>`<span class="item"><svg width="16" height="14">${shapeSVG("circle",8,7,4.5,u.g.color,u.hollow)}</svg>${esc(u.label)} · ${fmt(uSpeed(u),2)} km/jam</span>`).join("")+
    `<span class="sep"></span>${wilLegend(ws)}<span class="item"><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#111" stroke-width="2"/></svg>Radius SNI (dikonversi dengan kecepatan kelompok di baris itu)</span>`+
    (!unitM?`<span class="item"><svg width="16" height="14"><line x1="8" y1="0" x2="8" y2="14" stroke="#B5442E" stroke-width="1.5" stroke-dasharray="4 2"/></svg>Garis patokan menit</span>`:"")+`</div>`+
-   meanLegend()+`<div class="legend"><b style="font-size:11.5px">Warna garis = orde SNI:</b>`+ORDE.map(o=>`<span class="item"><svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="${OC[o]}" stroke-width="3" ${o==="Tidak diatur"?'stroke-dasharray="4 3"':""}/></svg>${o}</span>`).join("")+`</div><div class="hint" style="margin-top:2px">⚠ = <b>dugaan kurang terpetakan di OSM</b>: jumlah POI OSM layanan ini kurang dari 20% jumlah yang dibutuhkan menurut SNI (kebutuhan = penduduk ${esc(S.dataset||"kota")} ÷ penduduk pendukung SNI). Menit layanan bertanda ⚠ bisa lebih lama dari kenyataan karena POI terdekat mungkin tidak tercatat, jadi baca sebagai batas atas. Penduduk ${esc(S.dataset||"kota")} = total WorldPop di parquet (${Math.round(jktPop()).toLocaleString('id-ID')} jiwa, usia 5+; balita 0–4 tidak ada di data). Angka penduduk pendukung masih dari draf Tabel X (belum dicek ke SNI). Arahkan kursor ke nama layanan untuk melihat rasionya.</div>`;
+   meanLegend()+`<div class="legend"><b style="font-size:13px">Warna garis = orde SNI:</b>`+ORDE.map(o=>`<span class="item"><svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="${OC[o]}" stroke-width="3" ${o==="Tidak diatur"?'stroke-dasharray="4 3"':""}/></svg>${o}</span>`).join("")+`</div><div class="hint" style="margin-top:2px">⚠ = <b>dugaan kurang terpetakan di OSM</b>: jumlah POI OSM layanan ini kurang dari 20% jumlah yang dibutuhkan menurut SNI (kebutuhan = penduduk ${esc(S.dataset||"kota")} ÷ penduduk pendukung SNI). Menit layanan bertanda ⚠ bisa lebih lama dari kenyataan karena POI terdekat mungkin tidak tercatat, jadi baca sebagai batas atas. Penduduk ${esc(S.dataset||"kota")} = total WorldPop di parquet (${Math.round(jktPop()).toLocaleString('id-ID')} jiwa, usia 5+; balita 0–4 tidak ada di data). Angka penduduk pendukung masih dari draf Tabel X (belum dicek ke SNI). Arahkan kursor ke nama layanan untuk melihat rasionya.</div>`;
   return {legend: lg+`<div class="hint">Kiri: sama dengan Versi 2. Median menit dari kolom ${S.jalur==="1"?"t1":"t5"} per kelompok (${S.bobot==="pop"?"dibobot penduduk kelompok":"per hex"}), per wilayah yang dicentang, mengikuti filter panel kiri. ${unitM?"Mode meter: menit × kecepatan kelompok (L+P = rata-rata kecepatan L dan P).":"Radius SNI diubah ke menit dengan kecepatan kelompok di baris itu (t = 60·r / 1000·v)."} Kanan: sarana SNI per orde. Arahkan kursor ke nama layanan atau sarana SNI untuk menyorot pasangannya.</div>`, head:head.svg, body};
+}
+
+// ---------------- legend layout ----------------
+// .legend → kelompok simbol (dipisah oleh .sep / judul <b>), maks. 4 baris per kolom; .hint → kolom teks
+function layoutLegend(html){
+  const tmp=document.createElement("div"); tmp.innerHTML=html; const groups=[], texts=[];
+  [...tmp.children].forEach(el=>{
+    if (!el.classList.contains("legend")){ texts.push(el.outerHTML); return; }
+    let cur={title:"", items:[]}; const flush=()=>{ if(cur.items.length) groups.push(cur); cur={title:"", items:[]}; };
+    [...el.children].forEach(c=>{ if (c.classList.contains("sep")) flush(); else if (c.tagName==="B"){ flush(); cur.title=c.innerHTML.replace(/:\s*$/,""); } else if (c.classList.contains("item")) cur.items.push(c.outerHTML); });
+    flush();
+  });
+  texts.sort((x,y)=> /Rata-rata penduduk<\/b>/.test(x) - /Rata-rata penduduk<\/b>/.test(y));   // penjelasan tampilan dulu, rata-rata penduduk terakhir
+  return `<div class="lg-wrap">${groups.map(g=>`<div class="lg-group">${g.title?`<div class="lg-title">${g.title}</div>`:""}<div class="lg-sym">${g.items.join("")}</div></div>`).join("")}<div class="lg-text">${texts.join("")}</div></div>`;
 }
 
 // ---------------- render ----------------
@@ -871,7 +910,7 @@ async function render(){
     out = S.view==="v1"?viewV1(): S.view==="v2"?viewV2(): S.view==="v3"?viewV3(): S.view==="v4"?viewV4(): S.view==="timeline"?viewTimeline(): S.view==="kurva"?viewKurva(): S.view==="sni"?viewSNI(): viewRadar();
   }catch(e){ console.error(e); out={legend:`<div class="hint err">Gagal menggambar: ${esc(e.message)}</div>`, head:"", body:""}; }
   if (my!==renderSeq) return;
-  $("legendArea").innerHTML=out.legend; $("stickHead").innerHTML=out.head; $("chart").innerHTML=out.body;
+  $("legendArea").innerHTML=layoutLegend(out.legend); $("stickHead").innerHTML=out.head; $("chart").innerHTML=out.body;
 }
 function renderControls(){
   const opt=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(l)}</option>`).join("");
@@ -890,7 +929,7 @@ function renderControls(){
      (S.ridgeType==="batang"?`<label>Lebar batang <select data-k="binW">${opt([["auto","Otomatis"],["0.5","0,5 menit"],["1","1 menit"],["2","2 menit"],["5","5 menit"]],S.binW)}</select></label>`:"")+
      `<label>Tinggi punggung <select data-k="ridgeNorm">${opt([["item","Sebanding dalam satu layanan"],["ridge","Dinormalkan per punggung"]],S.ridgeNorm)}</select></label>`;
   if (V==="radar") h+=`<span class="hint" style="margin:0">Radar selalu memakai level kategori.</span>`;
-  if (V==="sni"){ h=`<label>Urutkan <select data-k="sort">${opt([["median","Median seri pertama"],["kategori","Kategori"]],S.sort)}</select></label>`+(S.sort==="kategori"?within:"")+`<label>Satuan <select data-k="sniUnit">${opt([["t","Menit (data t1/t5)"],["m","Meter (menit × kecepatan kelompok)"]],S.sniUnit)}</select></label><label>Skala <select data-k="sniScale">${opt([["log","Log"],["linear","Linear"]],S.sniScale)}</select></label><label>Batas sumbu <select data-k="vmax">${opt(vmaxOpts,S.vmax)}</select></label>`+(S.sniUnit==="t"?`<label>Garis patokan (menit) <input data-k="patokTxt" value="${S.patok.join(", ")}" style="width:80px;font:inherit;font-size:12px;padding:3px 5px;border:1px solid var(--line);border-radius:6px"></label>`:"")+`<span class="hint" style="margin:0">Selalu level subkategori.</span>`; }
+  if (V==="sni"){ h=`<label>Urutkan <select data-k="sort">${opt([["median","Median seri pertama"],["kategori","Kategori"]],S.sort)}</select></label>`+(S.sort==="kategori"?within:"")+`<label>Satuan <select data-k="sniUnit">${opt([["t","Menit (data t1/t5)"],["m","Meter (menit × kecepatan kelompok)"]],S.sniUnit)}</select></label><label>Skala <select data-k="sniScale">${opt([["log","Log"],["linear","Linear"]],S.sniScale)}</select></label><label>Batas sumbu <select data-k="vmax">${opt(vmaxOpts,S.vmax)}</select></label>`+(S.sniUnit==="t"?`<label>Garis patokan (menit) <input data-k="patokTxt" value="${S.patok.join(", ")}" style="width:80px;font:inherit;font-size:14px;padding:3px 5px;border:1px solid var(--line);border-radius:6px"></label>`:"")+`<span class="hint" style="margin:0">Selalu level subkategori.</span>`; }
   $("viewCtl").innerHTML=h;
   $("viewCtl").querySelectorAll("[data-k]").forEach(el=>{
     const k=el.dataset.k;
@@ -940,7 +979,7 @@ function init(){
   $("btnCsv").onclick=()=>{ if(!S.lastTable){ toast("Belum ada data.",true); return; } download(`sebaran_${S.view}_k${S.jalur}.csv`, csvOf(S.lastTable), "text/csv"); };
   $("btnSvg").onclick=()=>{ if(!S.lastSvg){ toast("Belum ada gambar.",true); return; } download(`sebaran_${S.view}_k${S.jalur}.svg`, S.lastSvg, "image/svg+xml"); };
   const tip=$("tip");
-  document.addEventListener("mousemove",e=>{ const t=e.target.closest&&e.target.closest("#viewArea [data-tip]"); if(!t){ tip.style.display="none"; return; }
+  document.addEventListener("mousemove",e=>{ const t=e.target.closest&&e.target.closest("#viewArea [data-tip], #headPanel [data-tip]"); if(!t){ tip.style.display="none"; return; }
     tip.textContent=t.getAttribute("data-tip"); tip.style.display="block"; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+10)+"px"; });
   $("chart").addEventListener("mouseover",e=>{ if(S.view!=="sni") return; const g=e.target.closest&&e.target.closest(".si"); const svg=$("chart").querySelector("svg"); if(!svg) return;
     if(!g){ svg.querySelectorAll(".dim").forEach(n=>n.classList.remove("dim")); return; }
