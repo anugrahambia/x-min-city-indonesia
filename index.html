@@ -261,12 +261,15 @@ async function loadUrl(url, nama){
   setStatus(`Mengunduh data ${nama} …`);
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Gagal mengunduh ${url} (HTTP ${res.status})`);
-  const total = Number(res.headers.get("content-length")) || 0;
+  // content-length bisa berupa ukuran terkompresi (gzip dari server), jadi potongan dikumpulkan dulu
+  const enc = res.headers.get("content-encoding");
+  const total = enc ? 0 : (Number(res.headers.get("content-length")) || 0);
   let ab;
-  if (res.body && total){
-    const rd = res.body.getReader(), buf = new Uint8Array(total); let got = 0;
-    for (;;){ const {done, value} = await rd.read(); if (done) break; buf.set(value, got); got += value.length;
-      setStatus(`Mengunduh data ${nama} … ${Math.round(100*got/total)}% (${(total/1048576).toFixed(0)} MB)`); }
+  if (res.body){
+    const rd = res.body.getReader(), parts = []; let got = 0;
+    for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length;
+      setStatus(`Mengunduh data ${nama} … ` + (total ? `${Math.min(100, Math.round(100*got/total))}%` : `${(got/1048576).toFixed(0)} MB`)); }
+    const buf = new Uint8Array(got); let o = 0; for (const v of parts){ buf.set(v, o); o += v.length; }
     ab = buf.buffer;
   } else ab = await res.arrayBuffer();
   await loadFile({ name: url.split("/").pop(), arrayBuffer: async ()=>ab }, nama);
