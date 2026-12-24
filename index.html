@@ -433,30 +433,31 @@ const labCol=(c)=> c==="#9ecae1" ? "#5a9bc4" : c;
 function itemLabelTop(y, it){ return `<text x="12" y="${y+14}" class="rowlab" fill="${ENG.katColor(ENG.itemKat(it))}">${esc(ENG.itemLabel(it))}</text>`; }
 // label angka median (halo putih agar terbaca di atas garis/batang)
 function medLab(x, y, v, anchor){ return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor||"middle"}" font-size="8.5" fill="#152A28" stroke="#fff" stroke-width="2.4" stroke-opacity=".9" paint-order="stroke" pointer-events="none">${fmt(v)}</text>`; }
-// ---- Rata-rata penduduk: mean semua kelompok usia × jenis kelamin, hex pusat + non-pusat (area mengikuti filter, bobot mengikuti panel kiri)
+// ---- Rata-rata penduduk: weighted mean menit, bobot = penduduk tiap kelompok usia × jenis kelamin di tiap hex (semua kelompok digabung),
+//      hex pusat + non-pusat; area mengikuti filter; selalu berbobot penduduk (tidak ikut pilihan bobot di panel kiri)
 const MEANCOL="#c51b7d";
 function allUnits(){ const o=[]; ENG.GROUPS.forEach(g=>["L","P"].forEach(s=>o.push({g, sx:[s]}))); return o; }
 function popMean(item){
-  const key=`${S.jalur}|${item}|${areaKey()}|${S.bobot}`;
+  const key=`${S.jalur}|${item}|${areaKey()}`;
   if (S.meanCache.has(key)) return S.meanCache.get(key);
   const mP=getMask("pusat"), mN=getMask("non-pusat"); let sw=0, st=0, sm=0;
   for (const g of ENG.GROUPS) for (const s of ["L","P"]){
     if (!S.avail[S.jalur]?.[g.key]?.[s]?.has(item)) continue;
     const v=S.cols.get(ENG.colName(S.jalur,g.key,s,item)); if (!v) continue;
-    const w=S.bobot==="pop" ? S.cols.get(ENG.popName(g.key,s)) : null, sp=g.v[s]*1000/60;
+    const w=S.cols.get(ENG.popName(g.key,s)), sp=g.v[s]*1000/60; if (!w) continue;
     for (let i=0;i<S.n;i++){ if (!(mP[i]||mN[i])) continue; const t=v[i]; if (Number.isNaN(t)) continue;
-      const ww=w ? w[i] : 1; if (!(ww>0)) continue; sw+=ww; st+=ww*t; sm+=ww*t*sp; }
+      const ww=w[i]; if (!(ww>0)) continue; sw+=ww; st+=ww*t; sm+=ww*t*sp; }
   }
   const r = sw>0 ? {t:st/sw, m:sm/sw} : null; S.meanCache.set(key,r); return r;
 }
-function meanTip(it, txt){ return `${ENG.itemLabel(it)}\nRata-rata penduduk (mean): ${txt}\nsemua kelompok usia & jenis kelamin, hex pusat + non-pusat${S.bobot==="pop"?", dibobot penduduk":", per hex"}`; }
+function meanTip(it, txt){ return `${ENG.itemLabel(it)}\nRata-rata penduduk (weighted mean): ${txt}\nbobot = penduduk semua kelompok usia & jenis kelamin, hex pusat + non-pusat`; }
 // garis vertikal rata-rata + label angka; px = posisi x, ly = baris label
 function meanMark(it, px, R, y0, y1, ly, txt){
   const right = px+40 < R;
   return `<line x1="${px}" x2="${px}" y1="${y0}" y2="${y1}" stroke="${MEANCOL}" stroke-width="1.6" stroke-dasharray="4 2.5" data-tip="${esc(meanTip(it,txt))}"/>`+
     `<text x="${right?px+3:px-3}" y="${ly}" text-anchor="${right?"start":"end"}" font-size="9.5" font-weight="700" fill="${MEANCOL}" stroke="#fff" stroke-width="2.4" paint-order="stroke" data-tip="${esc(meanTip(it,txt))}">${txt}</text>`;
 }
-function meanLegend(){ return `<div class="legend"><span class="item"><svg width="14" height="14"><line x1="7" x2="7" y1="0" y2="14" stroke="${MEANCOL}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg>Rata-rata penduduk = mean menit semua kelompok usia &amp; jenis kelamin, hex pusat + non-pusat${S.bobot==="pop"?" (dibobot penduduk)":" (per hex)"}, mengikuti filter area. Pembanding: nilai tiap kelompok bisa jauh dari rata-rata ini.</span></div>`; }
+function meanLegend(){ return `<div class="legend"><span class="item"><svg width="14" height="14"><line x1="7" x2="7" y1="0" y2="14" stroke="${MEANCOL}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg>Rata-rata penduduk = <i>weighted mean</i> menit, berbobot penduduk: setiap hex × kelompok usia × jenis kelamin dibobot jumlah penduduk kelompok itu di hex itu, semua kelompok digabung, hex pusat + non-pusat, mengikuti filter area (selalu berbobot penduduk, apa pun pilihan bobot). Pembanding: nilai tiap kelompok bisa jauh dari rata-rata ini.</span></div>`; }
 
 // ---------------- V1: rentang (tanpa baris kosong) ----------------
 function viewV1(){
@@ -487,7 +488,7 @@ function viewV1(){
       yy+=gapG;
     });
     const m=popMean(b.r.it);
-    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-3,b.y+b.h-2,b.y+14,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (mean)","","","","","","",+m.t.toFixed(2)]); }
+    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-3,b.y+b.h-2,b.y+14,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (weighted mean)","","","","","","",+m.t.toFixed(2)]); }
     body+=marks;
     body+=`<text x="${R+10}" y="${b.y+b.h/2+4}" class="tick">${fmt(medMin)}${medMax>medMin?"–"+fmt(medMax):""}</text>`;
   });
@@ -601,7 +602,7 @@ function viewV3(){
       });
     });
     const m=popMean(b.r.it);
-    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-2,b.y+b.h-2,b.y+13,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (mean)","","","","",+m.t.toFixed(2)]); }
+    if (m){ body+=meanMark(b.r.it,x(m.t),R,b.y+headH-2,b.y+b.h-2,b.y+13,fmt(m.t)); table.push([ENG.itemLabel(b.r.it),ENG.itemKat(b.r.it),"Rata-rata penduduk (weighted mean)","","","","",+m.t.toFixed(2)]); }
     body+=labs;
   });
   body+=`</svg>`;
@@ -647,7 +648,7 @@ function viewV4(){
     table.push(tr); });
   body+=`</svg>`;
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
-  return {legend:meanLegend()+`<div class="hint">Kolom pertama (bingkai putus magenta) = rata-rata penduduk (mean). Sel lain = median menit (antar-hex${S.bobot==="pop"?", dibobot penduduk kelompok":""}) untuk satu layanan × kelompok × wilayah. Makin gelap = makin lama. Sel abu-abu “–” = kelompok itu tidak punya kolom untuk layanan tersebut. Arahkan kursor ke sel untuk P10–P90.</div>`, head:head.svg, body};
+  return {legend:meanLegend()+`<div class="hint">Kolom pertama (bingkai putus magenta) = rata-rata penduduk (weighted mean). Sel lain = median menit (antar-hex${S.bobot==="pop"?", dibobot penduduk kelompok":""}) untuk satu layanan × kelompok × wilayah. Makin gelap = makin lama. Sel abu-abu “–” = kelompok itu tidak punya kolom untuk layanan tersebut. Arahkan kursor ke sel untuk P10–P90.</div>`, head:head.svg, body};
 }
 
 // ---------------- helpers for target views ----------------
@@ -668,7 +669,7 @@ function viewTimeline(){
   }).filter(r=>r.pts.length);
   if (S.tlSort==="cepat") rows.sort((a,b)=>a.mid-b.mid); else if (S.tlSort==="lambat") rows.sort((a,b)=>b.mid-a.mid);
   const mpts=items.map(it=>{ const m=popMean(it); return m ? {it, v:m.t} : null; }).filter(Boolean);
-  if (mpts.length) rows.unshift({isMean:true, se:{label:"Rata-rata penduduk (mean)", g:{color:MEANCOL}}, pts:mpts, max:Math.max(...mpts.map(p=>p.v))});
+  if (mpts.length) rows.unshift({isMean:true, se:{label:"Rata-rata penduduk (weighted mean)", g:{color:MEANCOL}}, pts:mpts, max:Math.max(...mpts.map(p=>p.v))});
   const {W}=dims(); const L=230, R=W-50, rowH= S.level===2 ? 50 : 38;
   let max=0; rows.forEach(r=>{ if(r.max>max) max=r.max; }); max = S.vmax==="auto" ? Math.min(Math.ceil(max/5)*5+5,300) : +S.vmax;
   const X=makeX(max,L,R); const x=X.x;
@@ -684,7 +685,7 @@ function viewTimeline(){
     sorted.forEach(p=>{
       const px=x(p.v); lane=(px-lastX<9)?(lane+1)%3:0; lastX=lane===0?px:lastX;
       const py=yc+(lane===0?0:lane===1?-9:9); const kc=ENG.katColor(ENG.itemKat(p.it));
-      body+=`<circle cx="${px}" cy="${py}" r="4.6" fill="${kc}" stroke="#fff" stroke-width="1" data-tip="${esc(`${r.se.label}\n${ENG.itemLabel(p.it)}: ${fmt(p.v)} menit (${r.isMean?"mean":"P"+S.target})`)}"/>`;
+      body+=`<circle cx="${px}" cy="${py}" r="4.6" fill="${kc}" stroke="#fff" stroke-width="1" data-tip="${esc(`${r.se.label}\n${ENG.itemLabel(p.it)}: ${fmt(p.v)} menit (${r.isMean?"weighted mean":"P"+S.target})`)}"/>`;
       if (S.level===2){ const wlab=p.it.length*6+6; labLane=(px-labLast[0]>=wlab)?0:(px-labLast[1]>=wlab?1:(labLane+1)%2); labLast[labLane]=px;
         body+=`<text x="${px}" y="${labLane===0?yc-9:yc+17}" text-anchor="middle" class="mini" fill="${kc}">${esc(p.it)}</text>`; }
       table.push([r.se.label, ENG.itemLabel(p.it), ENG.itemKat(p.it), +p.v.toFixed(1)]);
@@ -694,7 +695,7 @@ function viewTimeline(){
   body+=`</svg>`;
   const head=headAxis(W,X.raw,X.ticks,L,R,`Menit eksak agar ${S.target}% penduduk kelompok terlayani (${S.jalur==="1"?"k=1":"k=5"})`);
   S.lastTable=table; S.lastSvg=compose(W,head,body,BH);
-  return {legend: katLegend()+meanLegend()+`<div class="hint">Baris pertama (latar merah muda) = rata-rata penduduk (mean menit, bukan P${S.target}) sebagai pembanding. Baris lain: satu baris = satu kelompok × wilayah. Tiap titik = satu ${S.level===1?"subkategori":"kategori"}; posisinya = menit eksak saat ${S.target}% penduduk kelompok di wilayah itu sudah terlayani (kuantil ${S.target}% berbobot). Garis abu = rentang tercepat–terlambat; garis merah putus = 15 dan 30 menit.</div>`, head:head.svg, body};
+  return {legend: katLegend()+meanLegend()+`<div class="hint">Baris pertama (latar merah muda) = rata-rata penduduk (weighted mean menit, bukan P${S.target}) sebagai pembanding. Baris lain: satu baris = satu kelompok × wilayah. Tiap titik = satu ${S.level===1?"subkategori":"kategori"}; posisinya = menit eksak saat ${S.target}% penduduk kelompok di wilayah itu sudah terlayani (kuantil ${S.target}% berbobot). Garis abu = rentang tercepat–terlambat; garis merah putus = 15 dan 30 menit.</div>`, head:head.svg, body};
 }
 
 // ---------------- V6: kurva capaian ----------------
@@ -716,7 +717,7 @@ function viewKurva(){
     body+=shapeSVG(WSHAPE[se.w.key],x(v),y(S.target),4,col,se.u.hollow,`${se.label}: ${S.target}% terlayani pada ${fmt(v)} menit`);
     c.filter((_,k)=>k%10===0).forEach(p=>table.push([se.label,+p[0].toFixed(1),+p[1].toFixed(2)]));
   });
-  const mm=popMean(it); if (mm){ body+=meanMark(it,x(mm.t),R,T,B,T+10,`Rata-rata penduduk ${fmt(mm.t)}`); table.push(["Rata-rata penduduk (mean)",+mm.t.toFixed(2),""]); }
+  const mm=popMean(it); if (mm){ body+=meanMark(it,x(mm.t),R,T,B,T+10,`Rata-rata penduduk ${fmt(mm.t)}`); table.push(["Rata-rata penduduk (weighted mean)",+mm.t.toFixed(2),""]); }
   body+=`<text x="18" y="${(T+B)/2}" transform="rotate(-90 18 ${(T+B)/2})" text-anchor="middle" class="axlab">% penduduk kelompok terlayani</text></svg>`;
   const head=headAxis(W,X.raw,X.ticks,L,R,`${ENG.itemLabel(it)} · menit (${S.jalur==="1"?"k=1":"k=5"})`);
   S.lastTable=table; S.lastSvg=compose(W,head,body,B+14);
@@ -757,7 +758,7 @@ function viewRadar(){
   const val=(u,w)=>{ const se=mkSeries(u,w); const v={}; KATS.forEach(k=>{ const H=histFor(se,k); v[k]= H&&H.st ? ENG.quantile(H,q) : null; }); return {se,v}; };
   const all=[]; us.forEach(u=>ws.forEach(w=>all.push(val(u,w))));
   const mv={}; KATS.forEach(k=>{ const m=popMean(k); mv[k]= m ? m.t : null; });
-  const meanSeg={label:"Rata-rata penduduk (mean)", v:mv, color:MEANCOL, dash:"4 2.5", shape:"circle", hollow:true, stat:"mean"};
+  const meanSeg={label:"Rata-rata penduduk (weighted mean)", v:mv, color:MEANCOL, dash:"4 2.5", shape:"circle", hollow:true, stat:"weighted mean"};
   let mx=0; [...all,{v:mv}].forEach(a=>KATS.forEach(k=>{ if(a.v[k]!=null && a.v[k]>mx) mx=a.v[k]; }));
   const max = S.vmax==="auto" ? Math.min(Math.ceil(mx/5)*5,300) : +S.vmax;
   let charts=[];
@@ -773,7 +774,7 @@ function viewRadar(){
     html+=`<div class="radar-card"><div class="radar-title">${esc(c.title)}</div>${sv}<div class="radar-legend">${c.segs.map(sg=>`<span class="item"><svg width="26" height="12"><line x1="1" x2="25" y1="6" y2="6" stroke="${sg.color}" stroke-width="2" stroke-dasharray="${sg.dash}"/></svg>${esc(sg.label)}</span>`).join("")}</div></div>`; });
   html+=`</div>`;
   S.lastSvg=svgs[0]||null;
-  return {legend:meanLegend()+`<div class="hint">Poligon putus magenta = rata-rata penduduk (mean menit, bukan P${S.target}). Satu sumbu = satu kategori (7 kategori, level kategori). Jarak titik dari pusat = menit eksak saat ${S.target}% penduduk kelompok terlayani: makin dekat pusat = makin cepat. Cincin = 5, 10, 15, 20, 30 … menit (hijau → merah). Kategori yang tidak berlaku untuk kelompok itu (mis. Kantor untuk anak) dilewati, bukan digambar di pusat. ${charts.length>1?"Tombol Unduh gambar mengambil radar pertama.":""}</div>`, head:"", body:html};
+  return {legend:meanLegend()+`<div class="hint">Poligon putus magenta = rata-rata penduduk (weighted mean menit, bukan P${S.target}). Satu sumbu = satu kategori (7 kategori, level kategori). Jarak titik dari pusat = menit eksak saat ${S.target}% penduduk kelompok terlayani: makin dekat pusat = makin cepat. Cincin = 5, 10, 15, 20, 30 … menit (hijau → merah). Kategori yang tidak berlaku untuk kelompok itu (mis. Kantor untuk anak) dilewati, bukan digambar di pusat. ${charts.length>1?"Tombol Unduh gambar mengambil radar pertama.":""}</div>`, head:"", body:html};
 }
 
 const SNIDATA={"items": {"Masjid": {"sni": ["musholla", "masjidw"], "note": "OSM menggabungkan musholla dan masjid", "n": 4699, "ratio": 0.11, "pp": 250.0}, "Halte Bus": {"sni": ["nd"], "note": "", "n": 3799, "ratio": null, "pp": null}, "Tempat Olahraga": {"sni": ["olahKel", "olahKec"], "note": "", "n": 3528, "ratio": 9.882, "pp": 30000.0}, "TK/PAUD": {"sni": ["tk"], "note": "", "n": 2019, "ratio": 0.236, "pp": 1250.0}, "Resto": {"sni": ["nd"], "note": "", "n": 3037, "ratio": null, "pp": null}, "SD/Sederajat": {"sni": ["sd"], "note": "", "n": 1569, "ratio": 0.235, "pp": 1600.0}, "Minimarket": {"sni": ["pertokoan"], "note": "", "n": 1306, "ratio": 0.732, "pp": 6000.0}, "Klinik": {"sni": ["balaipeng", "dokter", "bkia"], "note": "OSM menggabungkan klinik, dokter, bidan", "n": 925, "ratio": 0.216, "pp": 2500.0}, "SMA/SMK/Sederajat": {"sni": ["smu"], "note": "", "n": 779, "ratio": 0.349, "pp": 4800.0}, "Taman": {"sni": ["tamanRT", "tamanRW"], "note": "", "n": 1009, "ratio": 0.024, "pp": 250.0}, "SMP/Sederajat": {"sni": ["sltp"], "note": "", "n": 654, "ratio": 0.293, "pp": 4800.0}, "Gereja": {"sni": ["lain"], "note": "", "n": 685, "ratio": null, "pp": null}, "Puskesmas": {"sni": ["pustu", "puskesmas"], "note": "OSM menggabungkan puskesmas dan pustu", "n": 358, "ratio": 4.022, "pp": 120000.0}, "Layanan dan Jasa Lainnya": {"sni": ["nd"], "note": "", "n": 627, "ratio": null, "pp": null}, "Posyandu": {"sni": ["posyandu"], "note": "", "n": 598, "ratio": 0.07, "pp": 1250.0}, "Kantor Kelurahan": {"sni": ["kantorKel"], "note": "", "n": 262, "ratio": 0.734, "pp": 30000.0}, "Warung/Toko": {"sni": ["warung"], "note": "", "n": 475, "ratio": 0.011, "pp": 250.0}, "Pasar": {"sni": ["pasarL"], "note": "", "n": 253, "ratio": 0.709, "pp": 30000.0}, "Toko Lainnya": {"sni": ["nd"], "note": "", "n": 384, "ratio": null, "pp": null}, "Apotek/Farmasi": {"sni": ["apotik"], "note": "", "n": 304, "ratio": 0.852, "pp": 30000.0}, "Rumah Sakit": {"sni": ["nd"], "note": "", "n": 356, "ratio": null, "pp": null}, "Perguruan Tinggi": {"sni": ["nd"], "note": "", "n": 231, "ratio": null, "pp": null}, "Balai Warga / Pusat Komunitas": {"sni": ["balaiw"], "note": "", "n": 306, "ratio": 0.071, "pp": 2500.0}, "Supermarket": {"sni": ["pasarL"], "note": "pendekatan: dipasangkan ke pusat pertokoan kelurahan", "n": 215, "ratio": 0.602, "pp": 30000.0}, "Emergency": {"sni": ["damkarKel", "damkarKec"], "note": "OSM fire_station; SNI mengatur pos pemadam kebakaran (Tabel 6)", "n": 169, "ratio": null, "pp": null}, "Kantor RW": {"sni": ["balaipert"], "note": "pendekatan: SNI tidak menyebut kantor RW, dipasangkan ke balai pertemuan RW", "n": 211, "ratio": 0.049, "pp": 2500.0}, "Stasiun KA": {"sni": ["nd"], "note": "", "n": 80, "ratio": null, "pp": null}, "Tempat Ibadah Lain": {"sni": ["lain"], "note": "", "n": 214, "ratio": null, "pp": null}, "Kantor Kecamatan": {"sni": ["kantorKec"], "note": "", "n": 43, "ratio": 0.483, "pp": 120000.0}, "Perpustakaan / Taman Baca": {"sni": ["tbaca"], "note": "", "n": 57, "ratio": 0.013, "pp": 2500.0}, "Situs Bersejarah & Budaya": {"sni": ["nd"], "note": "", "n": 94, "ratio": null, "pp": null}, "Terminal Bus": {"sni": ["nd"], "note": "", "n": 68, "ratio": null, "pp": null}}, "sni": {"warung": {"name": "Toko / warung", "orde": "RT", "pp": 250, "rad": 300, "tab": "T14"}, "musholla": {"name": "Musholla / langgar", "orde": "RT", "pp": 250, "rad": 100, "tab": "T13"}, "tamanRT": {"name": "Taman / tempat main RT", "orde": "RT", "pp": 250, "rad": 100, "tab": "T16"}, "posyandu": {"name": "Posyandu", "orde": "RT–RW", "pp": 1250, "rad": 500, "tab": "T12"}, "tk": {"name": "Taman kanak-kanak", "orde": "RW", "pp": 1250, "rad": 500, "tab": "T8"}, "sd": {"name": "Sekolah dasar", "orde": "RW", "pp": 1600, "rad": 1000, "tab": "T8"}, "masjidw": {"name": "Mesjid warga", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T13"}, "tamanRW": {"name": "Taman / tempat main RW", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T16"}, "balaipeng": {"name": "Balai pengobatan warga", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T12"}, "tbaca": {"name": "Taman bacaan", "orde": "RW", "pp": 2500, "rad": 1000, "tab": "T8"}, "balaiw": {"name": "Balai warga / pertemuan", "orde": "RW", "pp": 2500, "rad": 100, "tab": "T15"}, "balaipert": {"name": "Balai pertemuan (RW)", "orde": "RW", "pp": 2500, "rad": null, "tab": "T6"}, "dokter": {"name": "Tempat praktek dokter", "orde": "RW–Kelurahan", "pp": 5000, "rad": 1500, "tab": "T12"}, "pertokoan": {"name": "Pertokoan", "orde": "RW–Kelurahan", "pp": 6000, "rad": 2000, "tab": "T14"}, "sltp": {"name": "SLTP", "orde": "Kelurahan", "pp": 4800, "rad": 1000, "tab": "T8"}, "smu": {"name": "SMU", "orde": "Kelurahan", "pp": 4800, "rad": 3000, "tab": "T8"}, "pustu": {"name": "Puskesmas pembantu", "orde": "Kelurahan", "pp": 30000, "rad": 1500, "tab": "T12"}, "apotik": {"name": "Apotik / rumah obat", "orde": "Kelurahan", "pp": 30000, "rad": 1500, "tab": "T12"}, "bkia": {"name": "BKIA / klinik bersalin", "orde": "Kelurahan", "pp": 30000, "rad": 4000, "tab": "T12"}, "pasarL": {"name": "Pusat pertokoan & pasar lingkungan", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T14"}, "olahKel": {"name": "Taman & lapangan olahraga (kel.)", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T16"}, "kantorKel": {"name": "Kantor kelurahan", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T6"}, "damkarKel": {"name": "Pos pemadam kebakaran (kel.)", "orde": "Kelurahan", "pp": 30000, "rad": null, "tab": "T6"}, "puskesmas": {"name": "Puskesmas & balai pengobatan", "orde": "Kecamatan", "pp": 120000, "rad": 3000, "tab": "T12"}, "olahKec": {"name": "Taman & lapangan olahraga (kec.)", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T16"}, "kantorKec": {"name": "Kantor kecamatan", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T6"}, "damkarKec": {"name": "Pos pemadam kebakaran (kec.)", "orde": "Kecamatan", "pp": 120000, "rad": null, "tab": "T6"}, "lain": {"name": "Ibadah agama lain (tidak ditetapkan)", "orde": "Tidak diatur", "pp": null, "rad": null, "tab": "T13"}, "nd": {"name": "Tidak ada di SNI 03-1733-2004", "orde": "Tidak diatur", "pp": null, "rad": null, "tab": ""}}};
